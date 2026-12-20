@@ -26,47 +26,7 @@ var LANG_MAP={'/':'/en/','/projects/':'/en/projects/','/services/':'/en/services
 function langTarget(x){if(LANG_MAP[x])return LANG_MAP[x];if(x.indexOf('/blog/')===0)return '/en/blog/';if(x.indexOf('/uslugi/')===0)return '/en/services/';return '/en/';}
 function lang(){document.querySelectorAll('.lang-btn').forEach(function(a){var path=p();if(en()){a.href=path.replace('/en','')||'/';var s=a.querySelector('span');if(s){s.textContent='EN';}else{a.textContent='EN';}}else{a.href=langTarget(path);}});}
 function contacts(){try{document.querySelectorAll('a[href^="mailto:"]').forEach(function(a){a.href='mailto:'+MAIL+'?subject='+encodeURIComponent('Заявка с сайта kri·studio');});document.querySelectorAll('a[href^="https://max.ru"]').forEach(function(a){a.href=MAXL;});var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){var v=n.nodeValue;if(v&&v.indexOf(OLD)>-1)n.nodeValue=v.split(OLD).join(MAIL);}}catch(e){}}
-function menu(){
-  var button=document.querySelector('.burger'),links=document.querySelector('.nav-links');
-  if(!button||!links)return;
-  // Match the breakpoint where style.css moves .nav-links off screen.
-  var mobile=window.matchMedia('(max-width: 900px)');
-  if(links.id)button.setAttribute('aria-controls',links.id);
-  function setOpen(open){
-    links.classList.toggle('open',open);
-    button.classList.toggle('open',open);
-    document.body.classList.toggle('menu-open',open);
-    button.textContent=open?'✕':'≡';
-    button.setAttribute('aria-expanded',String(open));
-    links.toggleAttribute('inert',mobile.matches&&!open);
-  }
-  function reset(){
-    var focusInMenu=links.contains(document.activeElement);
-    setOpen(false);
-    if(mobile.matches&&focusInMenu)button.focus();
-  }
-  reset();
-  if(mobile.addEventListener)mobile.addEventListener('change',reset);
-  else mobile.addListener(reset);
-  button.addEventListener('click',function(event){
-    var open=!links.classList.contains('open');
-    setOpen(open);
-    // The links precede the button in the document's tab order.
-    if(open&&event.detail===0){
-      var first=links.querySelector('a');
-      if(first)first.focus({preventScroll:true});
-    }
-  });
-  links.addEventListener('click',function(event){
-    if(event.target.closest('a')&&links.classList.contains('open'))setOpen(false);
-  });
-  document.addEventListener('keydown',function(event){
-    if(event.key==='Escape'&&links.classList.contains('open')){
-      setOpen(false);
-      button.focus();
-    }
-  });
-}
+function menu(){var b=document.querySelector('.burger'),l=document.querySelector('.nav-links');if(!b||!l)return;b.addEventListener('click',function(){var o=l.classList.toggle('open');b.classList.toggle('open',o);document.body.classList.toggle('menu-open',o);b.textContent=o?'✕':'≡';});l.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){l.classList.remove('open');b.classList.remove('open');document.body.classList.remove('menu-open');b.textContent='≡';});});}
 function cards(items){return items.map(function(x){return '<a class="link-card" href="'+x[0]+'"><b>'+x[1]+'</b><span>'+x[2]+'</span></a>';}).join('');}
 function beforeFooter(html){var t=document.querySelector('#brief')||document.querySelector('footer');if(!t)return;var box=document.createElement('div');box.innerHTML=html;while(box.firstChild){t.parentNode.insertBefore(box.firstChild,t);}}
 function related(){if(en()||document.querySelector('.auto-related'))return;var path=p();if(path.indexOf('/uslugi/')===0){beforeFooter('<section class="section auto-related auto-band" data-wave-top="4" data-wave-bottom="6"><div class="wrap"><div class="section-head"><h2 class="title" style="font-size:clamp(24px,3vw,38px)">Связанные <span class="it">услуги</span></h2></div><div class="link-grid">'+cards(SERVICES.filter(function(x){return x[0]!==path;}).slice(0,3))+'</div></div></section><section class="section auto-related" style="padding-top:46px"><div class="wrap"><div class="section-head"><h2 class="title" style="font-size:clamp(24px,3vw,38px)">Полезно <span class="it">почитать</span></h2></div><div class="link-grid">'+cards(BLOG)+'</div></div></section>');}else if(path.indexOf('/blog/')===0&&path!=='/blog/'){beforeFooter('<section class="section auto-related"><div class="wrap"><div class="section-head"><h2 class="title" style="font-size:clamp(24px,3vw,38px)">Услуги по <span class="it">теме</span></h2></div><div class="link-grid">'+cards(SERVICES.slice(0,3))+'</div></div></section>');}else if(CASES.some(function(c){return c[0]===path;})){var i=CASES.findIndex(function(c){return c[0]===path;}),prev=CASES[(i-1+CASES.length)%CASES.length],next=CASES[(i+1)%CASES.length],svc=CASES[i][3];beforeFooter('<section class="section auto-related auto-band" data-wave-top="4" data-wave-bottom="6"><div class="wrap"><div class="section-head"><h2 class="title" style="font-size:clamp(24px,3vw,38px)">Хотите <span class="it">так же?</span></h2></div><p class="pj-desc" style="color:rgba(255,255,255,.88);margin-bottom:22px">Разберём задачу, предложим формат работы и покажем, какие решения подойдут вашему бренду.</p><a class="btn btn-ghost" href="/contacts/">Обсудить проект</a> <a class="btn btn-ghost" href="'+svc+'">Посмотреть услугу</a><div class="case-auto-nav"><a href="'+prev[0]+'"><b>← '+prev[1]+'</b><span>'+prev[2]+'</span></a><a href="'+next[0]+'"><b>'+next[1]+' →</b><span>'+next[2]+'</span></a></div></div></section>');}}
