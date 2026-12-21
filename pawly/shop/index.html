@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pawly — демомагазин аксессуаров для собак | kri·studio</title>
+<meta name="robots" content="noindex,follow">
+<meta name="description" content="Интерактивный прототип магазина Pawly. Подберите комплект для прогулки и примерьте кличку на адреснике или нашивке.">
+<meta name="theme-color" content="#344beb">
+<link rel="icon" type="image/svg+xml" href="/assets/pawly/p.svg">
+<link rel="stylesheet" href="/assets/pawly/fonts.css">
+<link rel="stylesheet" href="/assets/pawly/shop.css">
+<script defer src="/assets/pawly/shop.js"></script></head>
+<body id="top">
+<div class="return"><div class="wrap"><a href="/pawly/">← Кейс Pawly</a><span>Демо<span class="wide">магазин kri·studio</span> · Заказы не принимаются</span></div></div>
+<header class="wrap"><a class="brand" href="#top" aria-label="Pawly"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 507 146" fill="#344BEB"><path fill-rule="evenodd" d="M44 130C44 140 38 146 29 146C19 146 12 140 8 128C2 110 0 90 0 65C0 25 25 2 62 2C97 2 119 23 119 55C119 83 100 104 75 104C69 104 66 101 66 96V85C66 81 67 80 71 79C81 76 86 69 86 63C86 56 80 53 66 53C52 53 45 56 45 63C45 69 49 75 57 78C60 79 61 81 61 84V90C61 100 54 104 45 103L36 101C37 108 44 123 44 130Z M41 41A6.2 7.9 0 1 0 53.4 41A6.2 7.9 0 1 0 41 41 Z M78 41A6.2 7.9 0 1 0 90.4 41A6.2 7.9 0 1 0 78 41Z"/><path fill-rule="evenodd" d="M122 66C122 42 138 24 160 24C173 24 181 29 186 37C187 28 193 24 202 24C212 24 218 30 218 41V74C218 81 220 86 221 91C222 101 216 107 206 107C194 107 189 102 186 95C181 103 171 108 159 108C136 108 122 90 122 66Z M155 66C155 76 161 82 170 82C179 82 185 76 185 66C185 56 179 50 170 50C161 50 155 56 155 66Z"/><path d="M226 42C226 31 232 24 243 24C254 24 259 31 259 41V67Q259 79 268 79Q278 79 278 67V41C278 30 284 24 295 24C305 24 311 31 311 41V67Q311 79 320 79Q330 79 330 67V41C330 30 336 24 346 24C357 24 363 31 363 42V65C363 93 346 108 322 108C309 108 301 104 295 96C288 104 280 108 267 108C242 108 226 93 226 65Z"/><path d="M370 18Q370 0 388 0Q406 0 406 18V89Q406 107 388 107Q370 107 370 89Z"/><path d="M413 42C413 30 420 24 431 24C441 24 448 30 448 42V64Q448 78 460 78Q473 78 473 64V42C473 30 479 24 490 24C501 24 507 30 507 42V87C507 118 487 142 449 145C437 146 428 141 427 131C426 122 432 116 444 114C459 112 469 108 472 97C467 102 459 105 448 105C426 105 413 89 413 65Z"/></svg></a>
+<nav><a href="#goods">Каталог</a><button data-try>Адресник с именем</button><a href="#poster">Постеры</a></nav>
+<button type="button" id="bag" aria-label="Открыть корзину"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 7.5h15l1.5 13h-18Z M8.1 9.7V6a3.9 3.9 0 0 1 7.8 0v3.7"/></svg> Корзина <span id="count" aria-live="polite">0</span></button></header>
+<main>
+<section class="hero"><div class="wrap">
+<div class="intro"><h1>Ещё<br>кружок?</h1><p>Поводки, адресники и лакомства для тех,<br class="wide"> кто у подъезда просится на второй круг.</p><a class="pill" href="#goods">Собрать комплект <span aria-hidden="true">↓</span></a></div>
+<div class="art" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 620" fill="#151A48"><path d="M-42 665C-27 574 118 612 107 542C96 481 26 535 87 567Q163 614 249 534" fill="none" stroke="#D7F974" stroke-linecap="round" stroke-linejoin="round" stroke-width="19"/><g transform="translate(49 48) rotate(-6) scale(1.04)" fill="#151A48"><path d="M-25 604C74 593 107 546 111 447C114 335 78 259 161 173C213 118 302 109 367 160C405 190 420 233 463 245C493 252 515 227 559 240C615 258 583 366 533 404C480 446 437 461 356 451L340 707L-25 714Z" fill="#FFFAEB"/><path d="M163 199C105 173 -12 252 3 364C11 432 107 465 162 390C194 344 160 296 198 245Q217 211 163 199Z" fill="#D7F974"/><path d="M152 221Q130 213 109 238" fill="none" stroke="#151A48" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/><path d="M492 249C478 207 593 183 605 235C618 305 517 323 492 249Z" fill="#151A48"/><path d="M550 228Q576 215 584 235Q574 249 550 228" fill="#FFFAEB"/><path d="M294 236C277 183 354 165 366 230C377 293 309 307 294 236Z" fill="#151A48"/><path d="M304 236C291 189 346 187 356 227C366 280 319 289 304 236Z" fill="#ffffff"/><circle cx="337" cy="221" r="20" fill="#151A48"/><circle cx="342" cy="214" r="6" fill="#FFFAEB"/><path d="M268 184Q277 165 298 170" fill="none" stroke="#151A48" stroke-linecap="round" stroke-linejoin="round" stroke-width="11"/><path d="M388 366C428 391 517 348 521 364C516 447 459 467 412 429Q391 411 388 366Z" fill="#151A48"/><path d="M435 430C442 382 494 378 499 404C508 436 562 461 541 489C519 523 467 504 435 430Z" fill="#FF623E"/><path d="M468 414Q478 445 499 460" fill="none" stroke="#151A48" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/><path d="M357 341C390 411 526 363 562 311 M350 345L366 336" fill="none" stroke="#151A48" stroke-linecap="round" stroke-linejoin="round" stroke-width="10"/><circle cx="433" cy="300" r="6" fill="#151A48"/><circle cx="460" cy="313" r="5" fill="#151A48"/><circle cx="418" cy="323" r="5" fill="#151A48"/><path d="M104 468 Q235 536 354 490" fill="none" stroke="#D7F974" stroke-linecap="round" stroke-linejoin="round" stroke-width="49"/><circle cx="313" cy="541" r="35" fill="#151A48"/><g transform="translate(292 518) rotate(0) scale(0.31)" fill="#FFFAEB"><path fill-rule="evenodd" d="M44 130C44 140 38 146 29 146C19 146 12 140 8 128C2 110 0 90 0 65C0 25 25 2 62 2C97 2 119 23 119 55C119 83 100 104 75 104C69 104 66 101 66 96V85C66 81 67 80 71 79C81 76 86 69 86 63C86 56 80 53 66 53C52 53 45 56 45 63C45 69 49 75 57 78C60 79 61 81 61 84V90C61 100 54 104 45 103L36 101C37 108 44 123 44 130Z M41 41A6.2 7.9 0 1 0 53.4 41A6.2 7.9 0 1 0 41 41 Z M78 41A6.2 7.9 0 1 0 90.4 41A6.2 7.9 0 1 0 78 41Z"/></g></g><g transform="translate(636 80) rotate(32) scale(1)" fill="#FF623E"><circle cx="0" cy="0" r="66" fill="#FF623E"/><path d="M-55 -29C-19 -34 -19 34 -55 29 M54 -29C18 -34 18 34 54 29" fill="none" stroke="#FFFAEB" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/></g><path d="M508 88L549 95M519 144L555 127M542 36L563 59" fill="none" stroke="#FFFAEB" stroke-linecap="round" stroke-linejoin="round" stroke-width="11"/></svg></div>
+</div></section>
+<section class="wrap catalog" id="goods">
+<div class="bar"><h2>На прогулку</h2><div class="tabs" aria-label="Каталог" role="group"></div></div>
+<div class="shelf"></div><noscript>Для выбора товаров и примерки имени включите JavaScript. <a href="/pawly/">Посмотреть коллекцию</a></noscript>
+</section>
+<section class="feature"><div class="wrap">
+<div class="feature-image" aria-hidden="true"><img src="/assets/pawly/tags.webp" width="1480" height="845" alt="" loading="lazy"></div>
+<div class="intro"><h2>Как зовут <br>хвостика?</h2><p>На одной стороне адресника — наш ушастый знак. На другой — кличка твоего пса и место для номера телефона.</p><button class="pill" data-try>Примерить имя <span aria-hidden="true">↗</span></button></div>
+</div></section>
+<section id="poster" class="wrap catalog"><h2>Если бы пёс мог говорить</h2>
+<div class="posters"><img src="/assets/pawly/poster-1.webp" width="900" height="1125" loading="lazy" alt="Я не прошу. Я смотрю."><img src="/assets/pawly/poster-2.webp" width="900" height="1125" loading="lazy" alt="Я быстро. Только всё понюхаю."><img src="/assets/pawly/poster-3.webp" width="900" height="1125" loading="lazy" alt="У меня планы. У тебя пакет?"></div></section>
+</main>
+<footer><div class="wrap"><a class="brand" href="#top" aria-label="Pawly"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 507 146" fill="#FFFAEB"><path fill-rule="evenodd" d="M44 130C44 140 38 146 29 146C19 146 12 140 8 128C2 110 0 90 0 65C0 25 25 2 62 2C97 2 119 23 119 55C119 83 100 104 75 104C69 104 66 101 66 96V85C66 81 67 80 71 79C81 76 86 69 86 63C86 56 80 53 66 53C52 53 45 56 45 63C45 69 49 75 57 78C60 79 61 81 61 84V90C61 100 54 104 45 103L36 101C37 108 44 123 44 130Z M41 41A6.2 7.9 0 1 0 53.4 41A6.2 7.9 0 1 0 41 41 Z M78 41A6.2 7.9 0 1 0 90.4 41A6.2 7.9 0 1 0 78 41Z"/><path fill-rule="evenodd" d="M122 66C122 42 138 24 160 24C173 24 181 29 186 37C187 28 193 24 202 24C212 24 218 30 218 41V74C218 81 220 86 221 91C222 101 216 107 206 107C194 107 189 102 186 95C181 103 171 108 159 108C136 108 122 90 122 66Z M155 66C155 76 161 82 170 82C179 82 185 76 185 66C185 56 179 50 170 50C161 50 155 56 155 66Z"/><path d="M226 42C226 31 232 24 243 24C254 24 259 31 259 41V67Q259 79 268 79Q278 79 278 67V41C278 30 284 24 295 24C305 24 311 31 311 41V67Q311 79 320 79Q330 79 330 67V41C330 30 336 24 346 24C357 24 363 31 363 42V65C363 93 346 108 322 108C309 108 301 104 295 96C288 104 280 108 267 108C242 108 226 93 226 65Z"/><path d="M370 18Q370 0 388 0Q406 0 406 18V89Q406 107 388 107Q370 107 370 89Z"/><path d="M413 42C413 30 420 24 431 24C441 24 448 30 448 42V64Q448 78 460 78Q473 78 473 64V42C473 30 479 24 490 24C501 24 507 30 507 42V87C507 118 487 142 449 145C437 146 428 141 427 131C426 122 432 116 444 114C459 112 469 108 472 97C467 102 459 105 448 105C426 105 413 89 413 65Z"/></svg></a><p><a href="/pawly/">Кейс Pawly в портфолио kri·studio</a><br>Цены и характеристики условные. Покупки недоступны.</p><a href="#top">Наверх ↑</a></div></footer>
+<dialog id="product" aria-labelledby="product-name">
+<button class="close" aria-label="Закрыть" type="button">×</button>
+<article class="product-pane">
+<div class="stage">
+<img id="photo" alt="">
+<div id="proof" hidden><svg class="tag" aria-hidden="true" viewBox="0 0 800 925">
+<defs>
+<linearGradient id="chrome" x1="0" y1=".1" x2="1" y2=".6">
+<stop stop-color="#686d84"/><stop offset=".07" stop-color="#fff"/><stop offset=".15" stop-color="#999fae"/><stop offset=".26" stop-color="#4f536a"/><stop offset=".3" stop-color="#f8f8ff"/><stop offset=".4" stop-color="#e1dfde"/><stop offset=".65" stop-color="#a1a1b5"/><stop offset=".69" stop-color="white"/><stop offset=".91" stop-color="#636071"/><stop offset=".98" stop-color="#f3f5ff"/></linearGradient>
+<linearGradient id="glint" x2="0.88" y2="1"><stop stop-color="#fff" stop-opacity=".42"/><stop offset=".48" stop-color="#fff" stop-opacity=".01"/><stop offset="1" stop-color="#131335" stop-opacity=".13"/></linearGradient>
+</defs>
+<g stroke="url(#chrome)" stroke-width="23" fill="none"><circle cx="400" cy="170" r="141"/><circle cx="400" cy="170" r="120" stroke-width="16"/></g>
+<circle cx="400" cy="574" r="337" fill="#797680"/>
+<circle cx="400" cy="563" r="338" fill="url(#chrome)"/>
+<circle cx="400" cy="563" r="322" fill="var(--tag)" stroke="#fffe" stroke-width="2"/>
+<circle cx="400" cy="295" r="38" fill="url(#chrome)"/><circle cx="400" cy="295" r="28" fill="#272638"/>
+<rect x="374" y="208" width="52" height="98" rx="26" fill="none" stroke="url(#chrome)" stroke-width="22"/>
+<g fill="var(--art)" id="obverse" style="display:none"><g transform="translate(400 563) scale(.805) translate(-400 -400)"><g transform="translate(216 217) rotate(-9 177 217) scale(2.975)"><path fill-rule="evenodd" d="M44 130C44 140 38 146 29 146C19 146 12 140 8 128C2 110 0 90 0 65C0 25 25 2 62 2C97 2 119 23 119 55C119 83 100 104 75 104C69 104 66 101 66 96V85C66 81 67 80 71 79C81 76 86 69 86 63C86 56 80 53 66 53C52 53 45 56 45 63C45 69 49 75 57 78C60 79 61 81 61 84V90C61 100 54 104 45 103L36 101C37 108 44 123 44 130Z M41 41A6.2 7.9 0 1 0 53.4 41A6.2 7.9 0 1 0 41 41 Z M78 41A6.2 7.9 0 1 0 90.4 41A6.2 7.9 0 1 0 78 41Z"/></g><path d="M556 493l59 -25 M563 546l66 8 M542 595l45 44" stroke="var(--art)" stroke-width="24" fill="none" stroke-linecap="round"/></g></g>
+<g fill="var(--art)" id="reverse">
+<text text-anchor="middle" id="pname" x="400" y="553" font-size="108" font-family="Dela Gothic One" letter-spacing="-4">Боня</text>
+<text text-anchor="middle" x="400" y="644" font-size="55" font-weight="700" font-family="Onest">+7 ••• ••• •• ••</text>
+<g transform="translate(312 711) scale(.348)"><path fill-rule="evenodd" d="M44 130C44 140 38 146 29 146C19 146 12 140 8 128C2 110 0 90 0 65C0 25 25 2 62 2C97 2 119 23 119 55C119 83 100 104 75 104C69 104 66 101 66 96V85C66 81 67 80 71 79C81 76 86 69 86 63C86 56 80 53 66 53C52 53 45 56 45 63C45 69 49 75 57 78C60 79 61 81 61 84V90C61 100 54 104 45 103L36 101C37 108 44 123 44 130Z M41 41A6.2 7.9 0 1 0 53.4 41A6.2 7.9 0 1 0 41 41 Z M78 41A6.2 7.9 0 1 0 90.4 41A6.2 7.9 0 1 0 78 41Z"/><path fill-rule="evenodd" d="M122 66C122 42 138 24 160 24C173 24 181 29 186 37C187 28 193 24 202 24C212 24 218 30 218 41V74C218 81 220 86 221 91C222 101 216 107 206 107C194 107 189 102 186 95C181 103 171 108 159 108C136 108 122 90 122 66Z M155 66C155 76 161 82 170 82C179 82 185 76 185 66C185 56 179 50 170 50C161 50 155 56 155 66Z"/><path d="M226 42C226 31 232 24 243 24C254 24 259 31 259 41V67Q259 79 268 79Q278 79 278 67V41C278 30 284 24 295 24C305 24 311 31 311 41V67Q311 79 320 79Q330 79 330 67V41C330 30 336 24 346 24C357 24 363 31 363 42V65C363 93 346 108 322 108C309 108 301 104 295 96C288 104 280 108 267 108C242 108 226 93 226 65Z"/><path d="M370 18Q370 0 388 0Q406 0 406 18V89Q406 107 388 107Q370 107 370 89Z"/><path d="M413 42C413 30 420 24 431 24C441 24 448 30 448 42V64Q448 78 460 78Q473 78 473 64V42C473 30 479 24 490 24C501 24 507 30 507 42V87C507 118 487 142 449 145C437 146 428 141 427 131C426 122 432 116 444 114C459 112 469 108 472 97C467 102 459 105 448 105C426 105 413 89 413 65Z"/></g></g>
+<circle cx="400" cy="563" r="321" fill="url(#glint)"/>
+</svg>
+<div id="patch" hidden><div id="seam"><strong id="embroidery"></strong></div></div></div>
+<button id="switch" hidden>Показать товар</button>
+</div>
+<form id="details" method="dialog">
+<h2 id="product-name"></h2><p id="desc"></p>
+<div aria-label="Варианты" role="group"><div class="label" id="option-title"></div><div class="variants"></div></div>
+<div id="sizes"><div class="label" id="size-title"></div><div class="sizes"></div></div>
+<div id="custom"><label class="label" for="pet"></label><input id="pet" aria-describedby="hint" placeholder="Например, Боня" maxlength="12" autocomplete="off"><small id="hint"></small></div>
+<button class="action" id="add">В корзину</button>
+</form>
+</article></dialog>
+<dialog id="cart" aria-labelledby="cart-name">
+<button class="close" aria-label="Закрыть" type="button">×</button>
+<h2 id="cart-name">Корзина</h2>
+<div id="lines"></div>
+<div class="summary"><b>Итого</b><strong id="sum"></strong></div>
+<p class="demo">Это демомагазин. Цены условные. Список можно сохранить на устройстве, заказ никуда не отправится.</p>
+<button class="action" id="download">Скачать список</button>
+<button id="more">Продолжить выбор</button>
+</dialog>
+</body></html>
