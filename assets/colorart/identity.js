@@ -29,4 +29,24 @@ const z=$('#zoom');
 all('[data-detail]').forEach(btn=>btn.onclick=()=>{const im=btn.querySelector('img'),t=z.querySelector('img');t.src=im.src;t.alt=im.alt;t.className=im.className;z.showModal()});
 $('#enlarge').onclick=()=>$('#paper').click();z.onclick=()=>z.close();
 
+
+const facade = $('#outside');
+if (facade) {
+  const tabs = [...facade.querySelectorAll('.sign-switch button')];
+  const captions = facade.querySelectorAll('.sign-copy > div');
+  const next = facade.querySelector('.view-next');
+  let active = 0;
+  function showSign(index) {
+    active = index;
+    tabs.forEach((tab, k) => {
+      tab.setAttribute('aria-pressed', String(k === active));
+      document.getElementById(tab.getAttribute('aria-controls')).hidden = k !== active;
+      captions[k].hidden = k !== active;
+    });
+    facade.querySelector('.frame-icons small').textContent = active ? '02 / 02' : '01 / 02';
+    next.querySelector('span').textContent = active ? 'Дневной вид' : 'Вечерний вид';
+  }
+  tabs.forEach((tab, k) => tab.addEventListener('click', () => showSign(k)));
+  next.addEventListener('click', () => showSign(1 - active));
+}
 })();
