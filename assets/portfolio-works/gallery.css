@@ -1,0 +1,123 @@
+/* Studio portfolio. These rules only load on the two projects pages. */
+.pf-tabs{max-width:850px;margin-inline:auto;row-gap:10px;justify-content:center;text-wrap:balance}
+.pf-tabs button{min-height:42px}
+.pf-group[hidden],.wgrid[hidden],.wcard[hidden],#pf-viewer [hidden]{display:none!important}
+.pf-group{margin-top:76px;border-top:1px solid var(--line);padding-top:56px}
+#pf-main[hidden]~.pf-group{margin-top:6px;border:0;padding-top:0}
+.pf-group-head{display:flex;align-items:center;justify-content:space-between;gap:26px;margin:0 0 34px}
+.pf-group-head h2,#pf-viewer h2{color:var(--ink);font-family:var(--dis);font-weight:700;letter-spacing:-.043em;font-size:clamp(31px,3.8vw,56px);line-height:1.13;text-transform:none;margin:0;padding:0}
+.pf-group-head h2 .it{font-size:1.13em}
+.pf-group-head p,.pf-view-bar p{color:var(--ink2);max-width:43ch;margin:0;font:400 clamp(15px,1.08vw,18px)/1.52 var(--txt);text-wrap:pretty}
+.pf-group .wgrid{align-items:start}
+.pf-work{min-width:0}
+.pf-work .wph{background:var(--stock);position:relative;display:grid;place-items:center}
+.pf-work .pf-frame{width:100%;aspect-ratio:3/2;position:relative;display:block;overflow:hidden}
+.pf-work .wph img,#pf-sheet img{display:block;position:absolute;inset:0 auto auto 0;width:100%;max-width:none;max-height:none;height:calc(100% * var(--sheets));object-fit:fill;transition:none;transform:none;pointer-events:none}
+.pf-work:hover .wph img{transform:none}
+.pf-work[data-cat="business-cards"] .wph,.pf-work[data-cat="business-cards"] .pf-frame{aspect-ratio:1.8}
+.pf-work[data-cat="presentations"] .wph{aspect-ratio:16/9}
+.pf-work[data-cat="presentations"][data-count="1"] .wph{background:var(--card)}
+.pf-work[data-cat="presentations"][data-count="1"] .pf-frame{width:84.38%}
+.pf-work[data-cat="presentations"]:not([data-count="1"]) .pf-frame{aspect-ratio:16/9}
+.pf-work .pf-line{display:flex;justify-content:space-between;align-items:baseline;gap:8px 14px;flex-wrap:wrap;margin:16px 0 7px}
+.pf-work .pf-line h3{margin:0;transition:color .18s ease}
+.pf-line>span{font-size:13px;color:var(--ink2);line-height:1.3}
+.pf-work p{color:var(--ink2)}
+.pf-work:is([data-cat="print"],[data-cat="sites"]) .wph{background:var(--card)}
+.pf-work:is([data-cat="print"],[data-cat="sites"]) .wph:before,
+.pf-work[data-count="1"][data-cat="presentations"] .wph:before{content:'';position:absolute;inset:0;background:var(--stock);opacity:.37}
+.pf-work:focus-visible,.pf-tabs button:focus-visible,.pf-tool:focus-visible,#pf-related:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+body:has(#pf-viewer[open]){overflow:hidden}
+#pf-viewer{position:fixed;inset:0;border:1px solid var(--line);border-radius:24px;padding:0;width:min(1440px,96vw);max-width:none;height:min(1050px,94vh);height:min(1050px,94dvh);max-height:none;overflow:hidden;margin:auto;background:var(--canvas);color:var(--ink);font-family:var(--txt);box-shadow:0 22px 100px #130a0260}
+#pf-viewer::backdrop{background:rgba(15,10,8,.78)}
+.pf-dialog-inner{height:100%;width:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);gap:18px;padding:22px 30px}
+#pf-viewer .pf-view-head,.pf-view-bar,.pf-actions,.pf-nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+#pf-viewer .pf-view-head{position:static;background:none;border:0;width:100%;color:inherit;box-shadow:none;padding:0;min-height:0}
+#pf-kind{font:500 14px/1.3 var(--txt);color:var(--ink2);margin:0 0 4px;letter-spacing:0}
+#pf-viewer h2{font-size:clamp(19px,2.1vw,31px);letter-spacing:-.027em}
+.pf-actions{gap:10px;flex:none}
+.pf-tool,#pf-related{height:46px;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;background:var(--card);border:1px solid var(--line);font:600 15px var(--txt);padding:0 18px;border-radius:32px;transition:background .16s,color .16s}
+.pf-tool{width:46px;padding:0;flex-shrink:0}
+.pf-tool svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+#pf-close{color:var(--card);background:var(--ink)}
+#pf-position{font-variant-numeric:tabular-nums;font-weight:600;min-width:5.2em;text-align:center;font-size:15px;line-height:1.25}
+.pf-nav{flex:none}
+#pf-related{border:0;background:var(--acc);color:white;gap:12px}
+#pf-related:after{content:"→";font-weight:400;font-size:20px}
+#pf-stage{display:flex;align-items:center;justify-content:center;position:relative;min-width:0;min-height:0;border-radius:10px;overflow:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;outline-offset:-3px}
+#pf-sheet{position:relative;overflow:hidden;flex:none;cursor:zoom-in;background:var(--card);border-radius:6px}
+#pf-sheet img{transform:translateY(calc(-100% * var(--page,0) / var(--sheets)));user-select:none;-webkit-user-drag:none}
+#pf-viewer.is-big #pf-stage{align-items:flex-start;justify-content:flex-start;touch-action:pan-x pan-y pinch-zoom}
+#pf-viewer.is-big #pf-sheet{margin:auto;cursor:zoom-out;box-shadow:none}
+#pf-viewer.is-big .pf-plus{display:none}
+#pf-viewer .pf-view-bar{min-height:46px}
+#pf-caption{max-width:none}
+@media (hover:hover) and (pointer:fine){
+ .pf-tool:hover,#pf-close:hover{background:var(--acc);color:#fff}
+ #pf-related:hover{background:var(--accD)}
+ .pf-work:hover .pf-line h3{color:var(--accD)}
+}
+@media(max-width:980px){
+ .pf-group-head{display:block}
+ .pf-group-head p{margin-top:14px;max-width:68ch}
+ .pf-group-head h2{font-size:clamp(28px,5vw,47px)}
+ .pf-work .pf-line{gap:5px 12px}
+}
+@media(min-width:641px) and (max-width:960px){.pf-work .pf-line h3{font-size:14px}}
+@media(max-width:640px){
+ .pf-tabs{gap:7px;margin-bottom:26px}
+ .pf-tabs button{min-height:42px;padding:9px 13px;font-size:13px}
+ .pf-group{margin-top:46px;padding-top:38px}
+ .pf-group-head{margin-bottom:23px}
+ .pf-group-head h2{font-size:clamp(25px,7vw,37px)}
+ .pf-group-head p{font-size:15px}
+ .pf-group-head h2 .it{font-size:1.07em}
+ .pf-work .pf-line h3{font-size:14px}
+ .pf-line>span{font-size:12px}
+ .pf-work .pf-line{margin-top:13px}
+ #pf-viewer{width:100vw;height:100dvh;border:0;border-radius:0}
+ .pf-dialog-inner{padding:calc(16px + env(safe-area-inset-top)) 14px calc(17px + env(safe-area-inset-bottom));gap:12px}
+ .pf-view-bar{flex-direction:column;justify-content:center;gap:14px}
+ #pf-kind{font-size:12px}
+ #pf-viewer h2{font-size:clamp(17px,4.7vw,24px)}
+ .pf-actions{gap:6px}
+ .pf-tool{width:43px;height:43px}
+ #pf-related{width:100%;font-size:14px}
+ .pf-nav{width:100%}
+ #pf-caption{text-align:center}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #pf-viewer{width:100vw;height:100dvh;border-radius:0;border:0}
+ .pf-dialog-inner{gap:6px;padding:6px 16px}
+ #pf-kind{display:none}
+ #pf-viewer h2{font-size:17px}
+ .pf-tool{width:38px;height:38px}
+ #pf-related{font-size:13px;height:37px}
+ #pf-viewer .pf-view-bar{min-height:37px}
+ #pf-caption{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.pf-tool,#pf-related,.pf-line h3{transition:none}}
+.pf-rail{display:flex;justify-content:center;align-items:center;gap:6px;min-width:0}
+.pf-rail button{display:inline-block;background:var(--card);border:none;cursor:pointer;overflow:hidden;padding:0;position:relative;width:min(78px,11vw);border-radius:4px;aspect-ratio:16/9}
+.pf-rail img{height:calc(var(--sheets) * 100%);width:100%;position:absolute;inset:0 auto auto 0;object-fit:fill;max-height:none;transform:translateY(calc(-100% * var(--page) / var(--sheets)));pointer-events:none}
+.pf-rail button[aria-current=true],.pf-rail button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.pf-rail button:not([aria-current=true]){opacity:.68}
+.pf-dialog-inner:has(.pf-rail:not([hidden])){grid-template-rows:auto minmax(0,1fr) auto auto}
+#pf-viewer.is-big .pf-rail{display:none}
+#pf-viewer.is-big .pf-dialog-inner{grid-template-rows:auto minmax(0,1fr) auto}
+@media(max-width:640px) and (orientation:portrait){
+ #pf-viewer:not(.is-big){width:calc(100vw - 18px);height:min(94dvh,calc(64vw + 276px));border-radius:20px}
+ #pf-viewer:not(.is-big) .pf-dialog-inner{gap:14px;padding:17px 12px}
+ #pf-viewer:not(.is-big):has(.pf-nav[hidden]){height:min(92dvh,calc(65vw + 204px))}
+ #pf-viewer:not(.is-big) .pf-rail button{width:min(14vw,76px);flex-shrink:1}
+ #pf-viewer:not(.is-big) .pf-rail{gap:5px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #pf-viewer .pf-rail{display:none}
+ #pf-viewer .pf-dialog-inner:has(.pf-rail){grid-template-rows:auto minmax(0,1fr) auto}
+}
+@media(max-width:640px){
+ .pf-group-head h2{line-height:1.04}
+ .pf-tabs button{font-size:12.5px;padding-inline:11px}
+ .pf-tabs{row-gap:6px}
+}
