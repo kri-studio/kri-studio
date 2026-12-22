@@ -5,7 +5,9 @@
   const en = document.documentElement.lang === 'en';
   const label = (ru, english) => en ? english : ru;
   const tabs = all('.pf-tabs button[data-f]');
-  const cards = all('#pf-main .wcard');
+  const grid = one('#pf-main');
+  const cards = all('.wcard', grid);
+  const ranked = cards.filter(card => card.hasAttribute('data-category-order'));
   const groups = all('[data-group].pf-group');
   const works = new Map(all('.pf-work').map(el => [el.dataset.work, el]));
   const viewer = one('#pf-viewer');
@@ -25,13 +27,17 @@
 
   function filter(key) {
     category = tabs.some(b => b.dataset.f === key) ? key : 'all';
+    // Keep visual and keyboard order in sync. The markup defines the All projects order.
+    const ordered = ranked.filter(card => card.dataset.cat === category);
+    if (ordered.length) grid.prepend(...ordered.sort((a, b) => a.dataset.categoryOrder - b.dataset.categoryOrder));
+    else if (category === 'all' && cards.some((card, i) => grid.children[i] !== card)) grid.append(...cards);
     tabs.forEach(b => {
       const match = b.dataset.f === category;
       b.classList.toggle('on', match);
       b.setAttribute('aria-pressed', String(match));
     });
     cards.forEach(card => { card.hidden = category !== 'all' && card.dataset.cat !== category; });
-    one('#pf-main').hidden = cards.every(el => el.hidden);
+    grid.hidden = cards.every(el => el.hidden);
     groups.forEach(group => { group.hidden = category !== 'all' && category !== group.dataset.group; });
   }
   function urlFor(key) {
