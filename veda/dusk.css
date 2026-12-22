@@ -34,9 +34,9 @@ h2{font-size:clamp(60px,7vw,132px)}
 .pdf-link:after{content:'';position:absolute;bottom:4px;left:0;right:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .28s var(--ease)}
 .pdf-link{gap:11px}
 .burger{display:none}
-#journey{--open:0;--bar:0%;height:520svh;position:relative;background:#0e1516;color:white}
+#journey{--open:0;--bar:0%;height:400svh;position:relative;background:#0e1516;color:white}
 .viewport{height:100vh;height:100svh;position:sticky;top:0;isolation:isolate;overflow:hidden}
-#scene{position:absolute;top:67svh;scroll-margin-top:calc(-1 * var(--mast));pointer-events:none}
+#scene{position:absolute;top:26svh;scroll-margin-top:calc(-1 * var(--mast));pointer-events:none}
 #film,#movie-ui{position:absolute;inset:0;width:100%;height:100%}
 
 .disc{display:grid;place-items:center;width:50px;height:50px;flex:none;border:1px solid #fff9;border-radius:50%;color:inherit;transition:background .28s var(--ease),color .28s var(--ease),transform .28s var(--ease)}
@@ -77,9 +77,8 @@ h2{font-size:clamp(60px,7vw,132px)}
 
 
 
-#journey{--split:51%;--opacity:1;--travel:0px;--lift:0px;--reveal:0%;height:455svh}
+#journey{--split:51%;--opacity:1;--travel:0px;--lift:0px;--reveal:0%}
 
-#scene{top:80svh}
 #stage,#intro,.art{position:absolute;inset:0;width:100%;height:100%}
 #stage{z-index:0;pointer-events:none;background:#191c1e}
 .art{object-fit:cover;object-position:center}
@@ -408,7 +407,7 @@ dd{font:500 clamp(25px,2.15vw,45px)/1.16 var(--serif);font-variant-numeric:linin
 @media(prefers-reduced-motion:reduce){
  *,*:after,*:before{transition:none!important;animation:none!important}
  #journey{height:270svh}
- #scene{top:47svh}
+ #scene{top:22svh}
 }
 
 @media(min-width:821px){

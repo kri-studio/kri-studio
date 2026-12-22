@@ -77,19 +77,90 @@ async function frameImage(n){
  await im.decode();return im
 }
 let opening=0,run=0,W=0,H=0,wanted=-1,shown=-1,active=-1,playing=false,anim=0,last=0;
-let position=0,layoutRequest=0,renderRequest=0,currentLevel=-1;
+let position=0,layoutRequest=0,renderRequest=0,currentLevel=-1,autoY=-1;
 const stops=chapters.map(([at,,name])=>{
  const b=document.createElement('button');b.textContent=name;b.onclick=()=>jump(at);$('#stops').append(b);return b
 });
 const pool=new Map(),fetching=new Set(),failed=new Set();
 let queue=[];
-function paint(n){
- const im=pool.get(n);if(!im||!im.naturalWidth)return;
- const scale=Math.max(film.width/im.naturalWidth,film.height/im.naturalHeight);
- const dx=im.naturalWidth*scale,dy=im.naturalHeight*scale;
- ink.drawImage(im,(film.width-dx)*.5,(film.height-dy)*.5,dx,dy);
- shown=n;film.dataset.frame=String(n);
+// Wheel and touch scrubbing must never wait for the full-size film packets.
+// One small contact sheet covers the whole route. Sharper strips follow the visitor.
+const quickFrames=[0,16,31,47,62,76,90,103,117,134,140,148,155,166,177,187,195,199,203,208,212,216,221,226,232,234,237,240,242,245,249,253,257,261,264,267,271,274,277,280,283,286,290,294,298,302,306,312];
+const motionFrames=[0,8,16,24,31,39,47,55,62,69,76,83,90,97,103,110,117,124,131,134,140,144,148,152,155,161,166,171,177,182,187,192,195,197,199,201,203,205,208,210,212,214,216,218,221,224,226,229,232,233,234,236,237,238,240,241,242,243,245,247,249,251,253,255,257,259,261,263,264,267,268,269,271,272,274,275,277,278,280,281,283,284,286,288,290,292,294,296,298,300,302,304,306,308,310,312];
+const quick=new Image(), strips=new Map(), loading=new Set(), broken=new Set();
+let quickReady=false,detailTimer=0,detailImage=null,visible=null,quality=0,direction=1;
+function nearest(list,n){
+ let k=0;
+ while(k<list.length-1 && Math.abs(list[k+1]-n)<Math.abs(list[k]-n))k++;
+ return k
+}
+function draw(image,n,rank,cell=0,cols=1,rows=1){
+ const sw=image.naturalWidth/cols,sh=image.naturalHeight/rows;
+ if(!sw||!sh)return;
+ const scale=Math.max(film.width/sw,film.height/sh);
+ const w=film.width/scale,h=film.height/scale;
+ ink.drawImage(image,cell%cols*sw+(sw-w)/2,Math.floor(cell/cols)*sh+(sh-h)/2,w,h,0,0,film.width,film.height);
+ visible={image,n,rank,cell,cols,rows};
+ shown=n;quality=rank;film.dataset.frame=String(n);
  film.classList.toggle('ready',currentLevel>=.998);
+}
+function paint(n){
+ const im=pool.get(n);if(im)draw(im,n,3)
+}
+function preview(){
+ if(wanted<0||currentLevel<.998)return;
+ if(shown===wanted&&quality===3){film.classList.add('ready');return}
+ if(pool.has(wanted)){paint(wanted);return}
+ const k=nearest(motionFrames,wanted),strip=strips.get(k>>4);
+ const j=nearest(quickFrames,wanted);
+ const n=strip?motionFrames[k]:quickFrames[j];
+ if(!strip&&!quickReady)return;
+ if(shown>=0&&(Math.abs(shown-wanted)<Math.abs(n-wanted)||(n-shown)*direction<0))return;
+ if(n===shown&&quality>=(strip?2:1))return;
+ if(strip)draw(strip,n,2,k%16,4,4);
+ else draw(quick,n,1,j,8,6)
+}
+async function loadStrip(i){
+ if(i<0||i>5||strips.has(i)||loading.has(i)||broken.has(i))return;
+ loading.add(i);
+ try{
+  const sheet=new Image();
+  sheet.decoding='async';sheet.src='film/move-'+i+'.webp';
+  await sheet.decode();
+  const center=nearest(motionFrames,wanted<0?134:wanted)>>4;
+  if(Math.abs(center-i)<=1){
+   strips.set(i,sheet);
+   for(const key of strips.keys())if(Math.abs(center-key)>1)strips.delete(key);
+   preview()
+  }
+ }catch{broken.add(i)}
+ finally{loading.delete(i)}
+}
+quick.decoding='async';quick.fetchPriority='high';
+quick.src='film/scrub.webp';
+quick.decode().then(()=>{quickReady=true;preview()}).catch(()=>{});
+const still=$('#still');
+function cover(){
+ if(!still.naturalWidth)return;
+ pool.set(134,still);
+ if(wanted===134)paint(134)
+}
+if(still.complete)cover();else still.addEventListener('load',cover,{once:true});
+function settle(){
+ clearTimeout(detailTimer);
+ if(playing||wanted<0||pool.has(wanted)||currentLevel<.998)return;
+ const n=wanted;
+ detailTimer=setTimeout(async()=>{
+  if(playing||wanted!==n||pool.has(n)||scrollY>opening+run+H)return;
+  // A single JPEG after the wheel stops costs less than a whole packet.
+  const im=new Image();detailImage=im;im.decoding='async';
+  im.src='frames/frame_'+String(n).padStart(4,'0')+'.jpg';
+  try{
+   await im.decode();
+   if(detailImage===im&&wanted===n&&!playing){pool.set(n,im);paint(n)}
+  }catch{if(detailImage===im&&wanted===n){queue=[n];pump()}}
+  finally{if(detailImage===im)detailImage=null}
+ },165)
 }
 function pump(){
  while(fetching.size<3&&queue.length){
@@ -99,28 +170,35 @@ function pump(){
   frameImage(n).then(im=>{
     if(!im||Math.abs(wanted-n)>18)return;
     pool.set(n,im);
-    if(wanted===n||(Math.abs(n-wanted)<Math.abs(shown-wanted)&&Math.abs(n-wanted)<4))paint(n)
+    if(wanted===n||((n-shown)*direction>0&&Math.abs(n-wanted)<Math.abs(shown-wanted)&&Math.abs(n-wanted)<4))paint(n)
   }).catch(()=>{failed.add(n)}).finally(()=>{fetching.delete(n);pump()});
  }
 }
 function requestFrame(n){
- if(wanted===n){if(n===shown&&currentLevel>=.998)film.classList.add('ready');return}
- const dir=n<wanted?-1:1;
+ if(wanted===n){preview();return}
+ direction=n<wanted?-1:1;
  wanted=n;
+ clearTimeout(detailTimer);
+ if(detailImage){detailImage.removeAttribute('src');detailImage=null}
+ const k=nearest(motionFrames,n),index=k>>4;
+ if(!reduce.matches||playing){
+  loadStrip(index);
+  if(k%16>=11&&direction>0)loadStrip(index+1);
+  if(k%16<=4&&direction<0)loadStrip(index-1);
+ }
  const current=groupFor(n);
  for(const [i,entry] of pending){
   if(Math.abs(i-current)>1){pending.delete(i);entry.controller.abort()}
  }
- if(pool.has(n))paint(n);
- for(const key of pool.keys())if(key!==shown&&key!==0&&Math.abs(n-key)>(W<700?8:13))pool.delete(key);
+ preview();
+ for(const key of pool.keys())if(key!==shown&&key!==134&&Math.abs(n-key)>(W<700?6:9))pool.delete(key);
+ if(!playing){queue=[];settle();return}
  queue=[n];
- if((!reduce.matches&&currentLevel>=.45)||playing){
-  const adjacent=current+dir;
-  if(packets.has(current)&&adjacent>=0&&adjacent<firstFrames.length&&pending.size<2&&
-     (dir>0?firstFrames[adjacent]-n:n-firstFrames[current])<=6)packet(adjacent);
-  for(let i=1;i<=(W<700?6:9);i++){
-   queue.push(n+i*dir);if(i<=2)queue.push(n-i*dir);
-  }
+ const adjacent=current+direction;
+ if(packets.has(current)&&adjacent>=0&&adjacent<firstFrames.length&&pending.size<2&&
+    (direction>0?firstFrames[adjacent]-n:n-firstFrames[current])<=6)packet(adjacent);
+ for(let i=1;i<=(W<700?3:5);i++){
+  queue.push(n+i*direction);if(i<=2)queue.push(n-i*direction);
  }
  queue=queue.filter(n=>n>=0&&n<=312);
  pump()
@@ -134,12 +212,30 @@ function updateLabels(chapter){
  slider.setAttribute('aria-valuetext',chapters[active][3]);
  $('#spoken').textContent=chapters[active][3];
 }
+// Ease only discrete wheel steps. Never intercept the browser's native scrolling.
+let wheelTime=-Infinity,scrubRequest=0,target=-1;
+function scrub(n){
+ if(target===n&&scrubRequest&&!playing)return;
+ cancelAnimationFrame(scrubRequest);scrubRequest=0;
+ target=n;
+ const from=wanted,begin=performance.now();
+ if(playing||reduce.matches||begin-wheelTime>110||from<0||Math.abs(n-from)<3||currentLevel<.998){
+  requestFrame(n);return
+ }
+ function step(now){
+  const progress=clamp((now-begin)/90);
+  requestFrame(Math.round(mix(from,n,1-.8*(1-progress)**2)));
+  scrubRequest=progress<1?requestAnimationFrame(step):0
+ }
+ requestFrame(Math.round(mix(from,n,.2)));
+ scrubRequest=requestAnimationFrame(step)
+}
 function seek(p){
  const chapter=p>=.945?4:p>=.646?3:p>=.443?2:p>=.139?1:0;
  let i=1;while(i<route.length-1&&p>route[i][0])i++;
  const [a,l]=route[i-1],[b,r]=route[i];
  const n=(reduce.matches&&!playing)?chapters[chapter][1]:Math.round(mix(l,r,(p-a)/(b-a)));
- requestFrame(n);updateLabels(chapter);
+ scrub(n);updateLabels(chapter);
  journey.style.setProperty('--bar',(100*p)+'%');slider.value=String(Math.round(p*1000));
  if(!playing)player.setAttribute('aria-label',p>=.976?'Смотреть заново':'Смотреть тур');
 }
@@ -152,7 +248,8 @@ function place(progress){
  intro.inert=t>.263;ui.inert=progress<.998;
  ui.style.opacity=String(clamp((t-.85)/.15));
  document.body.classList.toggle('inside',t>.96);
- if(t<.998)film.classList.remove('ready');
+ if(progress<.998)film.classList.remove('ready');
+ else if(visible)film.classList.add('ready');
  if(letters){
    prop('travel',t*290+'px');
    prop('letters',1-smooth(clamp((t-.08)*1.5)));
@@ -169,7 +266,7 @@ function render(){
  ui.classList.toggle('scroll-away',away);
  if(sy<opening-1){
    full=false;position=start;
-   if(base>.12&&wanted!==134)seek(start);
+   if(wanted!==134||scrubRequest)seek(start);
    return
  }
  const offset=full?0:start;
@@ -183,7 +280,9 @@ function measure(){
  const total=Math.max(1,journey.offsetHeight-H);
  opening=Math.max(1,$('#scene').offsetTop);run=Math.max(1,total-opening);
  const scale=Math.min(devicePixelRatio||1,1920/W,1600/H);
- film.width=Math.round(W*scale);film.height=Math.round(H*scale);
+ const width=Math.round(W*scale),height=Math.round(H*scale);
+ const changed=film.width!==width||film.height!==height;
+ if(changed){film.width=width;film.height=height}
  if(letters){
    const ratio=Math.max(W/1920,H/1080);
    const upper=Math.max(98,540-(H/2-34)/ratio);
@@ -191,17 +290,25 @@ function measure(){
    const y=Math.max(upper,Math.min(352-225*size,540-H/ratio*.29));
    letters.style.transform='translate('+(960-474*size)+'px,'+y+'px) translateY(var(--travel)) scale('+size+')';
  }
- currentLevel=-1;
- if(shown>=0)paint(shown);
+ if(changed&&visible){
+  const {image,n,rank,cell,cols,rows}=visible;
+  draw(image,n,rank,cell,cols,rows)
+ }
  render()
 }
 function pause(){
+ const wasPlaying=playing;
  playing=false;last=0;cancelAnimationFrame(anim);player.classList.remove('on');
+ if(wasPlaying){queue=[];settle()}
  player.setAttribute('aria-label',position>=.976?'Смотреть заново':'Смотреть тур')
+}
+function moveTo(y){
+ scrollTo({top:Math.round(y),behavior:'instant'});
+ autoY=scrollY;render()
 }
 function goTo(p){
  const offset=full?0:start;
- scrollTo(0,Math.round(opening+clamp((p-offset)/(1-offset))*run));render()
+ moveTo(opening+clamp((p-offset)/(1-offset))*run)
 }
 function jump(p){
  pause();if(p<start)full=true;
@@ -209,8 +316,9 @@ function jump(p){
 }
 function advance(t){
  if(!playing)return;
+ if(Math.abs(scrollY-autoY)>2){pause();drawSoon();return}
  const delta=last?Math.min(68,t-last):0;last=t;
- if(Math.abs(shown-wanted)<=3||failed.has(wanted)||shown===-1)clock=Math.min(1,clock+delta/18500);
+ clock=Math.min(1,clock+delta/18500);
  goTo(clock);
  if(clock>=1){pause();return}
  anim=requestAnimationFrame(advance)
@@ -223,7 +331,7 @@ function play(fromStart=false){
  if(fromStart||scrollY>=opening+run-6){full=true;clock=0}
  else if(fromIntro){full=false;clock=start}
  else clock=position;
- last=0;playing=true;player.classList.add('on');player.setAttribute('aria-label','Пауза');
+ last=0;playing=true;autoY=scrollY;player.classList.add('on');player.setAttribute('aria-label','Пауза');
  function begin(){
    goTo(clock);player.focus({preventScroll:true});anim=requestAnimationFrame(advance)
  }
@@ -231,8 +339,9 @@ function play(fromStart=false){
    const origin=scrollY,beginAt=performance.now();
    function unveil(now){
      if(!playing)return;
-     const f=clamp((now-beginAt)/1000);
-     scrollTo(0,mix(origin,opening,f));render();
+     if(Math.abs(scrollY-autoY)>2){pause();drawSoon();return}
+     const f=clamp((now-beginAt)/560);
+     moveTo(mix(origin,opening,f));
      if(f>=1)begin();else anim=requestAnimationFrame(unveil)
    }
    anim=requestAnimationFrame(unveil)
@@ -251,7 +360,8 @@ slider.onkeydown=e=>{
 function sceneEntry(){jump(0);player.focus({preventScroll:true})}
 addEventListener('scroll',drawSoon,{passive:true});
 addEventListener('resize',()=>{if(!layoutRequest)layoutRequest=requestAnimationFrame(measure)});
-for(const type of ['wheel','touchmove'])addEventListener(type,()=>pause(),{passive:true});
+addEventListener('wheel',()=>{wheelTime=performance.now();if(playing)pause()},{passive:true});
+addEventListener('touchmove',()=>{if(playing)pause()},{passive:true});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 reduce.addEventListener('change',()=>{pause();measure()});
 const scenes=['film/0.webp','frames/frame_0155.jpg','img/living.webp','frames/frame_0267.jpg','img/aerial.webp'];
