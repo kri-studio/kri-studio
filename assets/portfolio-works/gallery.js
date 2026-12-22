@@ -121,6 +121,10 @@
   });
   function readHash() {
     const key = location.hash.slice(1);
+    if (key === 'work-krem') {
+      location.replace('/cherie/');
+      return;
+    }
     const work = key.startsWith('work-') && works.get(key.slice(5));
     if (work) {
       filter(work.dataset.cat);

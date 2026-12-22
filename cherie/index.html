@@ -1,0 +1,1067 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chérie — кондитерская · Демо KRI Studio</title>
+<meta name="robots" content="noindex,follow">
+<meta property="og:title" content="Chérie — конструктор торта · KRI Studio">
+<meta property="og:image" content="https://kri-studio.art/cherie/cover.webp">
+<meta name="description" content="Демоверсия сайта кондитерской Chérie от KRI Studio. Выберите оформление, начинку и вес торта, подпишите открытку.">
+<meta name="theme-color" content="#fff6ef">
+<link rel="icon" href="assets/bow.webp">
+<style>@font-face{font-family:Gala;src:url(assets/gala.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Type;src:url(assets/type.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Poem;src:url(assets/poem.woff2) format('woff2');font-weight:300 700;font-display:swap}
+@font-face{font-family:Note;src:url(assets/note.woff2) format('woff2');font-display:swap}
+:root{--ink:#6d0e21;--red:#8c1028;--cream:#fff8ee;--bg:#fff1f0;--blush:#f8cdd1;--line:#c28282;--head:clamp(62px,5.2vw,86px);--edge:clamp(32px,4.2vw,100px);--scallop:clamp(26px,3vw,60px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:0;background:var(--bg);color:var(--ink);font:500 16px/1.48 Type,Arial,sans-serif}
+html:has(dialog[open]){overflow:hidden}
+body,h1,h2,h3,p,fieldset{margin:0}
+body{min-width:300px;overflow-x:clip}
+button,a,input,select{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,a{cursor:pointer;transition:background .22s,color .22s,transform .3s,border-color .2s}
+button{border:none;background:none;padding:0}
+a{text-decoration:none}
+button:active,a:active{scale:.98}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid #ac3654;outline-offset:4px}
+button:disabled{opacity:.42;pointer-events:none}
+[hidden]{display:none!important}
+img{display:block;max-width:100%;user-select:none;-webkit-user-drag:none}
+svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
+.defs{position:absolute;width:0;height:0}
+.ar{width:clamp(24px,2.1vw,36px);height:auto;aspect-ratio:1.6}
+.prev .ar{rotate:180deg}
+.icon{display:inline-grid;width:44px;height:44px;place-items:center;flex:none;position:relative}
+h1,h2,h3{font-family:Poem,Georgia,serif;font-weight:600;line-height:.96;letter-spacing:-.043em}
+h2{font-size:clamp(54px,6.3vw,126px)}
+.link{display:inline-flex;align-items:center;gap:14px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+header,footer{display:flex;align-items:center;justify-content:space-between;padding:0 var(--edge);height:var(--head);position:relative;z-index:3;font-size:clamp(14px,1.05vw,19px);background:#fff5ee}
+.logo{font:400 clamp(38px,3.35vw,64px)/1 Gala,cursive;display:inline-flex;align-items:center;gap:.18em;padding-top:.12em;letter-spacing:-.025em}
+.logo svg{width:.74em;height:.84em;transform:translateY(-.1em) rotate(-12deg);stroke-width:2.1}
+nav{display:flex;align-items:center;gap:clamp(18px,3vw,66px);position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+nav>*{padding:10px 0}
+.tools,.bag{display:flex;align-items:center;gap:clamp(5px,1.2vw,24px)}
+.bag{gap:9px}
+.bag b,.favourites i{display:grid;place-items:center;color:var(--cream);background:var(--red);font-weight:500;font-size:12px;width:21px;height:21px;border-radius:50%}
+.favourites i{width:8px;height:8px;position:absolute;right:5px;top:6px}
+.hamburger{display:none}
+#journey{position:relative;isolation:isolate;overflow:clip}
+.hero{height:clamp(590px,calc(100svh - var(--head) - 23px),64vw);position:relative;text-align:center;isolation:isolate;container-type:size;background:#efb5b6}
+.stage{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.brand,.intro,.showcase,.scroll,.first{position:absolute}
+.brand{font:400 min(18.9cqw,31.8cqh)/1 Gala,cursive;top:4.7%;left:50%;transform:translateX(-50%) rotate(-5deg);letter-spacing:-.048em;display:inline-flex;align-items:center;gap:.09em;color:#790821;white-space:nowrap;pointer-events:none;user-select:none}
+.brand svg{height:.1em;width:.1em;margin-top:-.15em}
+.brand svg:last-child{height:.17em;width:.17em;margin-top:-.24em}
+.brand span{padding:0 .075em 0 0}
+.intro{top:52%;left:22.3%;width:26%;transform:translate(-50%,-50%)}
+h1{font-size:min(6.1cqw,10cqh);font-weight:600;line-height:.87}
+.intro p{font-size:clamp(14px,1.23cqw,26px);margin:2.6cqh auto 3.2cqh;letter-spacing:-.02em}
+.oval{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:1em;font-size:clamp(15px,1.26vw,24px);background:var(--red);color:var(--cream);border-radius:50%;height:clamp(55px,4.7vw,85px);min-width:clamp(201px,16.9vw,350px);padding:0 1.8em;white-space:nowrap}
+.oval:after{content:'';position:absolute;inset:-3px 1px;border-radius:inherit;border:1px solid var(--red);transform:rotate(-4deg);pointer-events:none}
+.oval svg{transition:translate .3s}
+.first{top:32.1%;height:58.1%;aspect-ratio:.8;left:50%;transform:translateX(-50%);max-width:32%}
+.actor{position:absolute;top:0;left:0;transform-origin:top left;pointer-events:none;will-change:transform;z-index:2}
+.actor:before{content:'';position:absolute;width:91%;height:7%;border-radius:50%;background:radial-gradient(ellipse,#52100ed9 0%,#771a2666 38%,transparent 69%);filter:blur(4px);bottom:-1.1%;left:8%;transform:rotate(0);opacity:var(--shade,1)}
+.cake{height:100%;width:100%;display:block;position:relative;pointer-events:auto;touch-action:pan-y pinch-zoom;user-select:none}
+.cake img{object-fit:contain;object-position:center bottom;width:100%;height:100%;position:absolute;bottom:0;left:0;filter:drop-shadow(3px 6px 6px #52101c1a);pointer-events:none}
+.cake.cut img{padding:9% 4% 2%;filter:drop-shadow(4px 12px 9px #51142138)}
+.showcase{left:77.7%;top:50.9%;width:clamp(194px,17.4cqw,390px);transform:translate(-50%,-42%)}
+.ticket{position:relative;transform:rotate(6deg);width:100%;filter:drop-shadow(1px 5px 7px #69211f32)}
+.tickettext{display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative;aspect-ratio:1.45;width:100%;background:#fff9ed;padding:8% 10% 5%;--t:6px;
+mask:radial-gradient(6px at 6px 50%,transparent 98%,black) -6px 50% / 100% 14px,linear-gradient(black 0 0) center/calc(100% - 13px) 100% no-repeat}
+.tickettext:after{content:'';inset:7% 6%;border:1px solid #b65155;position:absolute;pointer-events:none}
+.ticketbow{position:absolute;width:45%;top:0;left:50%;transform:translate(-50%,-47%) rotate(-7deg);z-index:1;filter:drop-shadow(2px 3px 2px #5b162739)}
+.tickettext strong{font:600 clamp(26px,2.45cqw,53px)/.93 Poem,Georgia,serif;letter-spacing:-.04em;display:block;text-wrap:balance;max-width:95%}
+.tickettext span{font-size:clamp(13px,1.08cqw,22px);margin-top:5%}
+.flipbar,.dots{display:flex;align-items:center;justify-content:center}
+.flipbar{margin-top:2cqh;gap:5%}
+.dots button{width:clamp(18px,1.45vw,30px);height:40px;display:grid;place-items:center}
+.dots button:before{content:'';width:6px;aspect-ratio:1;border:1px solid currentColor;border-radius:50%;transition:background .2s}
+.dots button[aria-pressed=true]:before{background:currentColor}
+.scroll{display:grid;width:44px;height:44px;place-items:center;bottom:1.8%;left:calc(50% - 22px);border:1px solid #791e3277;border-radius:50%;z-index:1}
+.scroll svg{width:23px;rotate:90deg}
+.stripes{--stripe:clamp(34px,4.2vw,120px);background:repeating-linear-gradient(90deg,#f9dbdb 0 var(--stripe),#fff1ec var(--stripe) calc(var(--stripe)*2));background-position:center}
+.atelier{position:relative;padding:clamp(100px,10.3vw,215px) 6vw clamp(105px,11vw,230px)}
+.atelier:before,.flavours:before,.flavours:after{content:'';position:absolute;left:0;top:calc(-1 * var(--scallop) + 1px);width:100%;height:var(--scallop);background:inherit;mask:radial-gradient(ellipse 50% 100% at bottom,black 98%,transparent 100%) center/calc(var(--scallop)*2.6) 100% repeat-x}
+.assembly{max-width:1440px;margin:auto;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5vw}
+.viewer{position:relative;text-align:center}
+.viewer-track{display:flex;align-items:center;justify-content:space-between;position:relative;padding:0 2%}
+.viewer-track .icon{border:1px solid #75182970;border-radius:50%;width:clamp(43px,4vw,70px);height:auto;aspect-ratio:1;background:#fff9f590}
+.second{height:clamp(375px,39vw,680px);width:71%;position:absolute;bottom:0;left:14.5%}
+.viewer-track{height:clamp(375px,39vw,680px)}
+.switch{margin-top:clamp(26px,3vw,46px);display:inline-flex;background:var(--cream);padding:4px;border:1px solid var(--red);border-radius:3em;font-size:clamp(14px,1.15vw,19px)}
+.switch button{padding:.68em 1.32em;border-radius:3em}
+.switch button[aria-pressed=true]{color:white;background:var(--red)}
+.sheet{position:relative;isolation:isolate;filter:drop-shadow(1px 12px 19px #78213a16);max-width:630px;width:100%;justify-self:center}
+.sheet:after,.sheet:before{position:absolute;inset:0;content:'';z-index:-2}
+.sheet:before{background:#92112c;transform:rotate(4deg);box-shadow:0 10px 25px #82173425}
+.sheet:after{background:#fffaef;z-index:-1;--notch:11px;mask:radial-gradient(var(--notch) at var(--notch) var(--notch),transparent 96%,#000 100%) calc(-1*var(--notch)) calc(-1*var(--notch))/100% 100%}
+.sheet-body{padding:clamp(30px,3vw,54px) clamp(34px,3.85vw,74px) clamp(35px,3.65vw,65px);font-size:clamp(14px,1.12vw,18px)}
+.sheet-body:before{content:'';position:absolute;inset:13px;border:1px solid #bd777b;pointer-events:none}
+.ribbon{width:27%;top:0;left:50%;transform:translate(-50%,-58%) rotate(-5deg);position:absolute;filter:drop-shadow(1px 6px 4px #72274e38)}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;font-size:.86em}
+.like{margin-right:-8px}
+.like[aria-pressed=true] svg,.liked svg{fill:currentColor}
+.sheet h2{margin:.19em 0 .23em;font-size:clamp(40px,4.3vw,71px)}
+#details{font-size:.94em;font-weight:400;line-height:1.38;color:#774247;min-height:2.76em}
+fieldset{padding:0;border:none;min-inline-size:0}
+fieldset{margin-top:1.04em}legend,.sheet label{font-size:1em;font-weight:600;display:block;width:100%;margin:0 0 .57em;padding:0}.wish-line{display:flex;align-items:baseline;gap:6px;margin-top:1em}.wish-line .link{font-size:.87em;text-underline-offset:3px}
+legend span,.sheet label span{font-weight:400;float:right}
+.tastes,.weights{display:grid;gap:2%;grid-template-columns:repeat(4,1fr)}
+.tastes button,.weights button{border:1px solid #d5afa5;position:relative;display:flex;justify-content:center;align-items:center;background:#fffcf6;min-height:44px}
+.tastes button{height:clamp(63px,5.4vw,98px);padding:5px}
+.tastes button img{max-height:100%;width:100%;object-fit:contain}
+.tastes button[aria-pressed=true],.weights button[aria-pressed=true]{border-color:var(--red);background:#ffe5e4;box-shadow:inset 0 0 0 .5px var(--red)}
+.tastes button[aria-pressed=true]:after{content:'✓';position:absolute;right:-3px;top:-4px;background:var(--red);color:#fff;border-radius:50%;font-size:13px;line-height:20px;width:20px}
+input{display:block;border:none;background:transparent;border-bottom:1px solid #c6938c;width:100%;padding:.4em 0 .56em;border-radius:0;font:400 16px Type,Arial,sans-serif}
+input::placeholder{color:#946e6b}
+.cta{display:flex;justify-content:space-between;align-items:center;padding:1em 1.4em;background:var(--red);color:var(--cream);margin-top:1.6em;width:100%;font-size:1.08em;min-height:50px;border-radius:3em}
+.cta b{font-weight:600}
+.cancel{margin-top:1em}
+.flavours{position:relative;background:var(--ink);color:var(--cream);padding:clamp(62px,6.8vw,133px) 5vw clamp(68px,7vw,145px);text-align:center}
+.flavours h2{font-family:Gala,cursive;font-size:clamp(80px,9vw,166px);font-weight:400;letter-spacing:-.04em}
+.flavours>p{margin:.75em auto 2.4em;color:#ffdddc;font-size:clamp(16px,1.3vw,24px);max-width:36em}
+.flavours:after{top:auto;bottom:calc(-1 * var(--scallop) + 1px);transform:rotate(180deg);z-index:1}
+.tasting{display:grid;grid-template-columns:repeat(4,1fr);gap:3vw;max-width:1580px;margin:0 auto 3.7vw}
+.tasting button{display:flex;flex-direction:column;align-items:center;gap:12px;position:relative}
+.tasting img{width:88%;max-width:277px;aspect-ratio:1;object-fit:contain;filter:drop-shadow(4px 11px 11px #2e011d7a);transition:transform .35s}
+.tasting button:nth-child(odd){--angle:-4deg}
+.tasting button:nth-child(even){--angle:4deg}
+.tasting button[aria-pressed=true] img{transform:translateY(-6px) rotate(var(--angle))}
+.tasting strong{font:600 clamp(26px,2.32vw,47px)/1.04 Poem,Georgia,serif;letter-spacing:-.025em}
+.tasting button>span{font-size:clamp(14px,1.07vw,19px);font-weight:400;line-height:1.42;max-width:20em;color:#ffe4e4}
+.tasting em{font-size:clamp(14px,1.07vw,19px);padding:8px 0 4px;font-style:normal;border-bottom:1px solid #e8abaa;margin-top:auto}
+.tasting button[aria-pressed=true] em{border-bottom-color:transparent}
+.light{background:var(--cream);color:var(--ink)}
+.light:after{border-color:var(--cream)}
+.delivery{display:grid;grid-template-columns:1fr 1fr;background:#fff2ef}
+.package{position:relative;align-self:stretch;overflow:hidden}
+.package img{width:100%;height:100%;object-fit:cover;object-position:center;position:absolute}.package.preview{aspect-ratio:4/5;min-height:0}.preview img{position:absolute}.gift-note{word-break:normal}
+.gift-note{position:absolute;top:45%;left:54%;width:23%;text-align:center;transform:translate(-50%,-50%) rotate(13deg);font:400 1.64vw/1.05 Note,cursive;overflow-wrap:anywhere;white-space:pre-wrap}
+.delivery-info{align-self:center;padding:clamp(80px,8vw,180px) 7vw clamp(50px,7vw,130px)}
+.delivery-info h2{margin-bottom:.55em;font-size:clamp(50px,5.9vw,104px)}
+details{border-top:1px solid #b7797d}
+details:last-of-type{border-bottom:1px solid #b7797d}
+summary{list-style:none;padding:1em 0;font-size:clamp(16px,1.35vw,27px);cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font-size:1.4em;font-weight:300;line-height:1}
+details[open] summary:after{content:'−'}
+details p{font-weight:400;padding:0 5% 1.3em 0;max-width:35em;font-size:clamp(15px,1.13vw,22px)}
+.delivery .link{margin-top:2.2em;font-size:clamp(16px,1.2vw,24px)}
+footer{background:var(--ink);color:var(--cream);height:clamp(90px,9vw,176px)}
+footer svg{margin-left:7px}
+footer span{margin-right:auto;margin-left:4vw}
+
+dialog{width:min(540px,100%);height:100%;max-height:100%;max-width:100%;inset:0 0 0 auto;margin:0;padding:0;outline:0;border:none;background:#fff8f1;color:var(--ink);box-shadow:-14px 0 65px #31000c38;overscroll-behavior:contain}
+dialog[open]{display:flex;flex-direction:column;animation:open .3s cubic-bezier(.16,.76,.17,.97)}
+dialog::backdrop{background:#36031169;backdrop-filter:blur(4px)}
+@keyframes open{from{transform:translateX(65px);opacity:0}to{transform:none;opacity:1}}
+.panel-top,.content{padding:24px clamp(21px,4vw,36px)}
+.panel-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #dcb0aa;gap:12px}
+.panel-top h2{font-size:clamp(34px,4vw,48px)}
+.panel-top .icon{border:1px solid #c78683;border-radius:50%}
+.content{overflow-y:auto;scrollbar-width:thin;flex:1;padding-bottom:48px}
+.tile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 15px}
+.tile{display:flex;flex-direction:column;position:relative}
+.tile .icon{position:absolute;right:4px;top:3px}
+.tile .art{display:flex;align-items:center;justify-content:center;aspect-ratio:.96;padding:10% 12%;background:#fbe2df;width:100%}
+.tile:nth-child(2) .art{background:#f3d9d3}
+.tile:nth-child(3) .art{background:#efdcd4}
+.tile:nth-child(4) .art{background:#fbecd1}
+.tile img{width:91%;object-fit:contain;filter:drop-shadow(3px 6px 6px #7d13331c)}
+.tile strong,.cartitem strong{font:600 clamp(23px,2.1vw,30px)/1 Poem,Georgia,serif;letter-spacing:-.03em}
+.tile strong{margin:11px 0 7px;min-height:2em}
+.tile span{font-size:14px}
+.tile .pick{background:var(--red);color:var(--cream);padding:11px 5px;border-radius:33px;margin:12px 0 6px;font-size:14px}
+.tile .quick{padding:6px 0;font-size:14px}
+.empty{text-align:center;padding:8vh 0}
+.empty img{width:120px;margin:0 auto 30px}
+.empty h3,.summary h3{font-size:36px;margin-bottom:16px}
+.empty p{max-width:350px;margin:auto}
+.empty .oval{margin-top:32px}
+.menu{display:grid}
+.menu>*{text-align:left;font:600 36px/1 Poem,Georgia,serif;letter-spacing:-.04em;padding:19px 0;border-bottom:1px solid #e6b9b7}
+.cartitem{display:flex;gap:16px;align-items:flex-start;margin-bottom:22px;border-bottom:1px solid #ddb5b1;padding-bottom:23px}
+.cartitem>div{flex:1;min-width:0}
+.cartitem>img{width:25%;flex:none;align-self:center}
+.cartitem p{font-size:14px;margin-top:6px;overflow-wrap:anywhere;line-height:1.4;font-weight:400}
+.line,.itemtools{display:flex;align-items:center;justify-content:space-between;gap:7px}
+.line{margin-top:12px}
+.itemtools{font-size:13px;margin-top:12px}
+.itemtools button{min-height:32px}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{font-size:18px;border:1px solid #d9b2b1;border-radius:50%;width:32px;height:32px}
+.qty span{min-width:21px;text-align:center}
+.content .cta{font-size:16px}
+.content p.small{font-size:14px;line-height:1.4;margin-top:16px;font-weight:400;color:#7e4849}
+.content .field{display:block;margin:23px auto 0}
+.content .field input{margin-top:6px;min-height:44px}
+.content .field:first-child{margin-top:0}
+.receive{margin:10px 0 28px}
+.receive label{display:flex;gap:8px;align-items:center;min-height:42px}
+.receive input[type=radio]{appearance:auto;width:18px;height:18px;flex:none;margin:0;accent-color:var(--red)}
+.receive label span{margin-left:auto}.receive input[name=address]{display:block;margin:9px 0 0;padding:10px 0;width:100%;height:auto}.content .field{margin:19px 0 0!important}.package.preview{width:100%;height:auto}.content .wish-copy{font:400 25px/1.1 Note,cursive;text-align:center;padding:1em .3em 0;overflow-wrap:anywhere}
+.summary pre{white-space:pre-wrap;overflow-wrap:anywhere;font:400 16px/1.53 Type,sans-serif;background:#fae3e1;padding:20px;margin-top:0}
+.summary button{justify-content:center}
+.back{margin:24px auto;display:flex;justify-content:center}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--cream);padding:14px 24px;border-radius:40px;text-align:center;z-index:6;box-shadow:0 6px 22px #38041420;width:max-content;max-width:90%}
+@media (hover:hover){
+ nav>*:hover,.link:hover,.icon:hover,.bag:hover,.menu>*:hover{color:#bd2e48}
+ .ticket:hover{transform:rotate(2deg) translateY(-4px)}
+ .oval:hover,.cta:hover,.tile .pick:hover{background:#650e21}
+ .light:hover{background:#f9dddb}
+ .oval:hover svg{translate:4px}
+ .viewer-track .icon:hover,.weights button:hover,.tastes button:hover,.panel-top .icon:hover{background:#ffe5e4}
+ .tasting button:hover img{transform:translateY(-13px) rotate(var(--angle))}
+ .scroll:hover{transform:translateY(4px)}
+}
+@media(min-width:1900px){
+ .hero{min-height:48vw}
+}
+@media(max-width:1090px){
+ header{padding:0 3vw}
+ .bag span{display:none}
+ .assembly{gap:3vw;grid-template-columns:.87fr 1.13fr}
+ .atelier{padding-left:3vw;padding-right:4vw}
+ .viewer-track{padding:0}
+ .brand{top:6%}
+ .intro{left:21%}
+ .showcase{left:79%;width:19%;min-width:175px}
+ .tickettext strong{font-size:24px}
+ .tickettext span{font-size:13px}
+ .gift-note{font-size:1.55vw}
+ .sheet-body{padding-left:30px;padding-right:30px}
+ .tasting{gap:2.2vw}
+ .delivery-info{padding:70px 5vw}
+ .tastes button{height:60px}
+}
+@media(max-width:900px){
+ .hamburger{display:grid}
+ nav{display:none}
+ header .logo{position:absolute;left:50%;transform:translateX(-50%)}
+ header{height:62px;padding:0 3vw}
+ .brand{font-size:min(21.3cqw,29.3cqh);top:5%}
+ .hero{height:clamp(510px,70vw,640px)}
+ .showcase{left:79%;min-width:157px}
+ .tickettext strong{font-size:22px}
+ .intro .oval{min-width:171px;font-size:14px;height:47px}
+ .intro p{font-size:13px}
+ .flipbar{gap:2px}
+ .delivery{grid-template-columns:44% 56%}
+ .tasting strong{font-size:25px}
+ .tasting button>span{font-size:13px}
+ .sheet-body{padding:26px 28px 30px}
+ .viewer-track .icon{width:36px}
+ .viewer-track,.second{height:330px}
+ .weights{gap:3px}
+ .weights button{font-size:13px}
+}
+@media(max-width:760px){
+ :root{--scallop:19px;--head:57px}
+ header{height:var(--head);padding:0 12px 0 7px}
+ .logo{font-size:36px}
+ header .logo svg{display:none}
+ .bag{gap:4px}
+ .tools{gap:1px}
+ .bag b{width:16px;height:16px;font-size:10px}
+ .tools svg{width:21px;height:21px}
+ .hero{height:max(450px,70vw)}
+ .intro{left:22%;width:25%}
+ .intro .oval{font-size:13px;min-width:0;height:43px;padding:0 1.3em;gap:.45em}
+ .showcase{width:21%;min-width:136px}
+ .tickettext{aspect-ratio:1.22}
+ .tickettext strong{font-size:21px}
+ .flipbar{margin-top:4px}
+ .dots button{width:14px}
+ .scroll{display:none}
+ .assembly{display:flex;flex-direction:column;gap:75px}
+ .viewer{width:min(100%,458px)}
+ .viewer-track{height:clamp(280px,76vw,380px);padding:0 2%}
+ .second{height:100%}
+ .viewer-track .icon{width:41px}
+ .atelier{padding:40px 5vw 74px}
+ .sheet{max-width:475px}
+ .sheet:before{transform:rotate(2.8deg)}
+ .sheet-body{padding:26px 7vw 33px;font-size:15px}
+ .sheet-body:before{inset:9px}
+ .sheet h2{font-size:clamp(38px,10vw,50px)}
+ .ribbon{width:28%}
+ .weights button,.tastes button{font-size:14px}
+ .tastes,.weights{gap:5px}.sheet-head .link{font-size:12px;max-width:38%;text-align:left}.sheet h2{line-height:.98}
+ .tasting{grid-template-columns:1fr 1fr;gap:35px 5vw;margin-bottom:45px}
+ .tasting button{gap:9px}.tasting strong{min-height:2.04em;text-wrap:balance}.tasting button>span{text-wrap:pretty}
+ .tasting img{width:80%}
+ .tasting strong{font-size:clamp(24px,6.45vw,38px)}
+ .tasting em{padding:3px 0 2px}
+ .flavours{padding:53px 5vw 58px}
+ .flavours h2{font-size:clamp(62px,17vw,92px)}
+ .flavours>p{font-size:15px;max-width:23em;text-wrap:balance;margin:14px auto 30px}
+ .delivery{display:block}
+ .delivery-info{padding:34px 7vw 49px}
+ .package{height:94vw}
+ .package img{object-position:center}
+ .gift-note{font-size:3.47vw;top:46%}
+ .delivery-info h2{font-size:clamp(54px,13vw,78px)}
+ footer{padding:0 6vw}
+ footer span{display:none}
+}
+@media(max-width:760px) and (orientation:portrait),(max-width:560px){
+ .hero{height:clamp(627px,calc(100svh - var(--head) - 13px),min(194vw,950px))}
+ .stage{content:url(assets/stage-m.webp)}
+ .brand{top:3.3%;font-size:min(33.3vw,16.9cqh);line-height:1.1}
+ .brand svg{margin-top:0}
+ .intro{left:50%;top:24.7%;transform:translate(-50%,-50%);width:93%}
+ h1{font-size:clamp(32px,8.7vw,46px);line-height:1;letter-spacing:-.045em}
+ h1 br{display:none}
+ h1 br:after{content:" "}
+ .intro p{font-size:14px;margin:7px 0 0}
+ .intro .oval{opacity:var(--button-opacity,1);pointer-events:var(--button-active,auto);position:absolute;left:50%;top:calc(68.9cqh + 50%);transform:translate(-50%,-50%);font-size:16px;min-width:205px;height:clamp(43px,6.6cqh,61px);gap:18px;box-shadow:0 3px 10px #7c0e2433}
+ .first{max-width:72%;width:72%;height:43.9%;top:43.8%;aspect-ratio:auto}
+ .showcase{left:50%;transform:translateX(-50%);width:88%;top:32.7%;display:flex;align-items:center;justify-content:center;height:8%}
+ .ticket{width:70%;transform:none;filter:none;z-index:1}
+ .ticket:hover{transform:none}
+ .tickettext{background:none;aspect-ratio:auto;mask:none;padding:0;gap:2px}
+ .tickettext:after,.ticketbow,.scroll,.dots{display:none}
+ .tickettext strong{font-size:clamp(23px,6.6vw,35px);font-weight:600;max-width:100%}
+ .tickettext span{margin:2px 0 0;font-size:14px}
+ .flipbar{position:absolute;inset:0;justify-content:space-between;margin:0;pointer-events:none}
+ .flipbar .icon{width:41px;height:41px;border-radius:50%;border:1px solid #8a193a80;pointer-events:auto}
+ .flipbar .ar{width:21px}
+}
+@media(max-width:365px){
+ .sheet-body{font-size:13px}
+ .weights button{font-size:12px}
+ .content{padding:19px 16px 38px}
+ .logo{font-size:31px}
+ .cartitem{gap:10px}
+ .tile-grid{gap:24px 10px}
+ .tile .pick,.tile .quick{font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .tasting button:nth-child(1){--tilt:-12deg;--dx:48%}
+ .tasting button:nth-child(2){--tilt:-5deg;--dx:18%}
+ .tasting button:nth-child(3){--tilt:5deg;--dx:-18%}
+ .tasting button:nth-child(4){--tilt:12deg;--dx:-48%}
+ .tasting button{translate:calc(var(--shift,0)*var(--dx)) calc(var(--shift,0)*-15%);rotate:calc(var(--shift,0)*var(--tilt));transform-origin:50% 140%}
+ .flavours{isolation:isolate}.tasting{overflow:clip;overflow-clip-margin:4.7vw}
+}
+@media(min-width:761px) and (max-width:1090px){
+ .sheet-head .link{max-width:38%;text-align:left}
+}
+@media(max-width:760px) and (orientation:portrait),(max-width:560px){
+ .intro .oval{top:calc(68.05cqh + 50%)}
+ .tasting button{--dx:0%!important;transform-origin:center}.tasting button:nth-child(odd){--tilt:-4deg}.tasting button:nth-child(even){--tilt:4deg}
+}
+@media(max-height:705px) and (max-width:560px){
+ .hero{height:clamp(504px,calc(100svh - var(--head) - 6px),627px)}
+ .brand{top:3%;font-size:15.8cqh}
+ .intro{top:24.6%}
+ .intro p{font-size:13px;margin-top:3px}
+ .intro .oval{height:6.4cqh;min-height:37px;min-width:174px;font-size:14px;top:calc(68cqh + 50%)}
+ h1{font-size:min(30px,5.75cqh)}
+ .first{height:41.5%;top:44.9%}
+ .tickettext strong{font-size:23px}
+ .tickettext span{font-size:13px}
+}
+@media(min-width:761px) and (max-width:1090px){
+ .brand{font-size:min(18.9cqw,29.3cqh);top:4.7%}
+ .tickettext strong{max-width:81%}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+</style>
+
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="arrow" viewBox="0 0 32 20"><path d="M1 10h29M21 2l9 8-9 8"/></symbol>
+<symbol id="heart" viewBox="0 0 28 28"><path d="M14 24C9.4 20.5 2.5 16 2.5 9.9A6.2 6.2 0 0114 6.7a6.2 6.2 0 0111.5 3.2C25.5 16 18.6 20.5 14 24Z"/></symbol>
+<symbol id="bag" viewBox="0 0 28 28"><path d="M5 9h18l1.5 16h-21L5 9Z"/><path d="M9.5 12V7a4.5 4.5 0 019 0v5"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M4 20L20 4M4 4l16 16"/></symbol>
+<symbol id="menu" viewBox="0 0 28 28"><path d="M2 9h24M2 18h17"/></symbol>
+<symbol id="tick" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0C11.3 8.5 10 11.1 1 12c9 .9 10.3 3.5 11 12 .7-8.5 2-11.1 11-12C14 11.1 12.7 8.5 12 0Z"/></symbol>
+<symbol id="fruit" viewBox="0 0 42 46"><path d="M9.7 27C15 20 21 9 21 3c0 12 10 18 10 23M21 3c6 7 11 8 18 6-7-5-12-7-18-6Z"/><path d="M10 26c-9-3-12 12-1 16 8 3 14-7 11-13-2-4-5-5-10-3Zm20-3c-7-1-12 8-5 15 7 6 16-1 15-9-.5-5-5-8-10-6Z"/><path d="M6.7 31.3q-1.6 2 0 4.5M26 28q-1 2-1 3"/></symbol>
+</defs></svg>
+<header id="top">
+<button class="icon hamburger" aria-label="Меню" data-act="menu"><svg><use href="#menu"/></svg></button>
+<a class="logo" href="#top" aria-label="Chérie, в начало"><svg><use href="#fruit"/></svg>Chérie</a>
+<nav aria-label="Навигация"><button data-act="collection">Коллекция</button><a href="#atelier">Собрать торт</a><a href="#flavours">Начинки</a><a href="#delivery">Доставка</a></nav>
+<div class="tools"><button class="icon favourites" data-act="favourites" aria-label="Избранное"><svg><use href="#heart"/></svg><i hidden></i></button>
+<button data-act="cart" class="bag" aria-label="Корзина"><svg><use href="#bag"/></svg><span>Корзина</span><b id="count">0</b></button></div>
+</header>
+<main>
+<div id="journey">
+<section class="hero" aria-label="Витрина тортов Chérie" aria-roledescription="Карусель">
+<picture><source media="(max-width:760px) and (orientation:portrait)" srcset="assets/stage-m.webp"><img class="stage" src="assets/stage.webp" alt="" fetchpriority="high"></picture>
+<div class="brand"><svg><use href="#star"/></svg><span>Chérie</span><svg><use href="#star"/></svg></div>
+<div class="intro">
+<h1>Торты <br>на заказ</h1>
+<p>Кондитерская в Москве</p>
+<a class="oval" href="#atelier">Собрать торт <svg class="ar"><use href="#arrow"/></svg></a>
+</div>
+<div class="anchor first" aria-hidden="true"></div>
+<div class="showcase">
+<button data-act="collection" class="ticket" aria-label="Открыть коллекцию тортов">
+<img src="assets/bow.webp" alt="" class="ticketbow">
+<span class="tickettext" aria-live="polite"><strong id="stage-name">Вишнёвый вальс</strong><span id="stage-price"></span></span>
+</button>
+<div class="flipbar"><button class="icon prev" data-act="prev" aria-label="Предыдущий торт"><svg class="ar"><use href="#arrow"/></svg></button><div class="dots"></div><button class="icon" data-act="next" aria-label="Следующий торт"><svg class="ar"><use href="#arrow"/></svg></button></div>
+</div>
+
+</section>
+<section class="atelier stripes" id="atelier" aria-label="Конструктор торта">
+<div class="assembly">
+<div class="viewer">
+<div class="viewer-track"><div class="anchor second" aria-hidden="true"></div>
+<button class="icon prev" data-act="prev" aria-label="Предыдущее оформление"><svg class="ar"><use href="#arrow"/></svg></button>
+<button class="icon" data-act="next" aria-label="Следующее оформление"><svg class="ar"><use href="#arrow"/></svg></button>
+</div>
+<div class="switch" aria-label="Как показать торт"><button aria-pressed="true" data-act="outer">Снаружи</button><button aria-pressed="false" data-act="inner">В разрезе</button></div>
+</div>
+<div class="sheet"><img class="ribbon" src="assets/bow.webp" alt="">
+<div class="sheet-body">
+<div class="sheet-head"><button class="link" data-act="collection">Все оформления</button><button data-act="like" class="icon like" aria-label="В избранное" aria-pressed="false"><svg><use href="#heart"/></svg></button></div>
+<h2 id="product">Вишнёвый вальс</h2><p id="details"></p>
+<fieldset><legend>Начинка <span id="flav-name"></span></legend>
+<div class="tastes"></div></fieldset>
+<fieldset><legend>Вес <span id="guests"></span></legend>
+<div class="weights"></div></fieldset>
+<div class="wish-line"><label for="wish">Открытка к торту</label><button data-act="note" class="link">Посмотреть</button></div>
+<input type="text" id="wish" maxlength="48" autocomplete="off" placeholder="Например, «Маме с любовью»">
+<button class="cta" id="add" data-act="add"><span>В корзину</span><b id="sum"></b></button>
+<button data-act="cancel" class="link cancel" hidden>Отменить правки</button>
+</div></div></div>
+</section>
+<div class="actor" id="actor">
+<button class="cake" data-act="cake" aria-label="Выбрать торт"><img src="assets/cherry.webp" alt="Вишнёвый вальс" draggable="false" fetchpriority="high"></button>
+</div>
+</div>
+<section class="flavours" id="flavours">
+<h2>Что внутри?</h2>
+<p>Выберите начинку для своего торта. Оформление останется прежним.</p>
+<div class="tasting"></div>
+<a class="oval light" href="#atelier">К моему торту <svg class="ar"><use href="#arrow"/></svg></a>
+</section>
+<section class="delivery" id="delivery">
+<div class="package"><img src="assets/box.webp" loading="lazy" alt="Коробка с атласной лентой и открыткой"><div class="gift-note" aria-hidden="true">Для тебя!</div></div>
+<div class="delivery-info">
+<h2>К вашему<br>празднику</h2>
+<details open><summary>Когда заказывать?</summary><p>Заложите два дня на приготовление торта. Дату можно выбрать в корзине. Время согласуем, когда получим вашу заявку.</p></details>
+<details><summary>Как получить торт?</summary><p>Самовывоз из кондитерской бесплатный. Доставка по Москве в пределах МКАД стоит 650 ₽. Выберите удобный вариант в корзине.</p></details>
+<details><summary>Что входит в упаковку?</summary><p>Торт поставим на плотную подложку и упакуем в коробку с атласной лентой. Оставьте пожелание в конструкторе, и мы подпишем открытку.</p></details>
+<details><summary>Можно ли уточнить состав?</summary><p>В наших десертах есть молочные продукты, пшеница и яйца. На кухне работаем с орехами. Если у кого-то из гостей есть аллергия, уточните состав у кондитера до заказа.</p></details>
+<button data-act="collection" class="link">Выбрать торт <svg class="ar"><use href="#arrow"/></svg></button>
+</div>
+</section>
+</main>
+<footer><a href="#top" class="logo">Chérie</a><span>Кондитерская в Москве</span><button data-act="cart">Корзина <svg><use href="#bag"/></svg></button><a class="up" href="#top">Наверх ↑</a></footer>
+<dialog id="panel" aria-labelledby="modal-title"><div class="panel-top"><h2 id="modal-title"></h2><button class="icon" data-act="close" aria-label="Закрыть"><svg><use href="#close"/></svg></button></div><div class="content"></div></dialog>
+<div class="toast" role="status" hidden></div>
+<script>const pics={"assets/berry.webp":"assets/berry.webp","assets/bow.webp":"assets/bow.webp","assets/box.webp":"assets/box.webp","assets/cherry.webp":"assets/cherry.webp","assets/cocoa.webp":"assets/cocoa.webp","assets/lemon.webp":"assets/lemon.webp","assets/slice0.webp":"assets/slice0.webp","assets/slice1.webp":"assets/slice1.webp","assets/slice2.webp":"assets/slice2.webp","assets/slice3.webp":"assets/slice3.webp","assets/stage-m.webp":"assets/stage-m.webp","assets/stage.webp":"assets/stage.webp"};
+'use strict';
+const $=q=>document.querySelector(q), $$=q=>Array.from(document.querySelectorAll(q));
+const items=[
+ {file:'cherry',name:'Вишнёвый вальс',info:'Молочный крем, вишни на завитках и маленькие атласные банты.',price:3600},
+ {file:'berry',name:'Клубничный бал',info:'Розовые оборки из крема, свежая клубника и россыпь ромашек.',price:3900},
+ {file:'cocoa',name:'Тёмная ночь',info:'Глянцевый ганаш, лепестки шоколада, ежевика и красная смородина.',price:4200},
+ {file:'lemon',name:'Лимонный сад',info:'Ванильные гирлянды, засахаренные дольки лимона и нежные цветы.',price:3800}
+];
+const flavours=[
+ ['Вишня и какао','Шоколадный бисквит, вишня с кислинкой и взбитые сливки.'],
+ ['Клубника и ваниль','Ванильный бисквит, крем с бурбонской ванилью и кусочки клубники.'],
+ ['Двойной шоколад','Тёмный бисквит, мусс на молочном шоколаде и тонкий слой ганаша.'],
+ ['Лимон и маскарпоне','Светлый бисквит, лимонный курд и сливочный крем с маскарпоне.']
+];
+const sizes=[1,1.5,2,3], people=['5–6','8–10','10–12','15–18'],key='cherie-v1';
+const read=()=>{try{return JSON.parse(localStorage.getItem(key))||{}}catch{return {}}};
+const saved=read();
+const money=v=>v.toLocaleString('ru-RU')+' ₽', kg=i=>String(sizes[i]).replace('.',',')+' кг';
+const price=d=>items[d.id].price*sizes[d.size],cakeImage=i=>pics['assets/'+items[i].file+'.webp'],sliceImage=i=>pics['assets/slice'+i+'.webp'];
+const clean=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const valid=x=>x&&items[x.id]&&flavours[x.flav]&&sizes[x.size]&&typeof x.wish==='string';
+let order=valid(saved.order)?saved.order:{id:0,flav:0,size:0,wish:''}, favourites=new Set((saved.favourites||[]).filter(i=>items[i])), basket=(saved.basket||[]).filter(x=>valid(x)&&Number.isInteger(x.qty)&&x.qty>0&&x.qty<=99),editing=-1,previous=null,cut=false;
+const minDate=()=>{let d=new Date();d.setDate(d.getDate()+2);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+let delivery=saved.delivery===true, date=saved.date>=minDate()?saved.date:minDate(),address=saved.address||'';
+function persist(){try{localStorage.setItem(key,JSON.stringify({order,basket,favourites:[...favourites],date,delivery}))}catch{}}
+const svg=(id,cl='')=>'<svg class="'+cl+'" aria-hidden="true"><use href="#'+id+'"/></svg>';
+const panel=$('#panel'),content=$('.content'),actor=$('#actor'),cake=$('.cake'),hero=$('.hero'),journey=$('#journey'),builder=$('#atelier');
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+let mounted=false,geo,frame=0,lastPic='',toastTimer,view='',savedFocus=null;
+function measure(){
+ const root=journey.getBoundingClientRect();
+ function rect(el){const b=el.getBoundingClientRect();const w=Math.min(b.width,b.height*.8);return {x:b.left-root.left+(b.width-w)/2,y:b.bottom-root.top-1.25*w,w}}
+ const a=rect($('.first')),b=rect($('.second'));
+ geo={a,b,start:root.top+scrollY,range:hero.offsetHeight,taste:$('#flavours').getBoundingClientRect().top+scrollY};
+ actor.style.width=a.w+'px';actor.style.height=a.w*1.25+'px';
+ place();noteFit();
+}
+function place(){
+ frame=0;if(!geo)return;
+ const {a,b,start,range}=geo,progress=Math.max(0,Math.min(1,(scrollY-start+Math.min(start,55))/range));
+ const mobile=matchMedia('(max-width:760px)').matches;const end=mobile ? .85 : .97;
+ const t=reduce.matches?(progress>=.48?1:0):Math.min(1,progress/end);
+ hero.style.setProperty('--button-opacity',Math.min(1,Math.max(0,1.4-progress*11)));hero.style.setProperty('--button-active',progress>.12?'none':'auto');
+ const eased=t*t*(3-2*t);
+ const entry=mobile||reduce.matches?0:Math.min(1,Math.max(0,(.72-progress)/.37));
+ $('.sheet').style.translate='0 '+Math.round((entry*entry*(3-2*entry))*Math.min(140,range*.24))+'px';
+ const glide=mobile?eased:Math.min(1,Math.max(0,(t-.09)*2.1));const travel=mobile?eased:glide*glide*(3-2*glide);
+ const x=a.x+(b.x-a.x)*travel,y=a.y+(b.y-a.y)*t;
+ actor.style.transform='translate3d('+x+'px,'+y+'px,0) scale('+(1+(b.w/a.w-1)*Math.min(1,eased*1.25))+')';
+ actor.style.setProperty('--shade',Math.max(.4,1-eased*.6));
+ if(mounted!==(progress>.5)){mounted=progress>.5;displayPhoto()}
+ const startFlavour=geo.taste-scrollY;
+ if(!reduce.matches){
+ const t2=Math.max(0,Math.min(1,(startFlavour-innerHeight*.27)/(innerHeight*.72)));
+ document.documentElement.style.setProperty('--shift',t2.toFixed(3));
+ }
+}
+function noteFit(){
+ for(const img of $$('.package')){
+ const note=img.querySelector('.gift-note'),w=img.clientWidth,h=img.clientHeight;
+ const imageW=Math.max(w,h*.8),imageH=imageW*1.25;
+ note.style.left=(w/2+imageW*.048)+'px';note.style.top=(h/2-imageH*.034)+'px';
+ note.style.width=(imageW*.169)+'px';let size=.041*imageW;note.style.fontSize=size+'px';
+ while(note.scrollHeight>imageW*.092&&size>imageW*.012){size-=.5;note.style.fontSize=size+'px'}
+ }
+}
+function displayPhoto(dir=1){
+ const inner=mounted&&cut;
+ const src=inner?sliceImage(order.flav):cakeImage(order.id);
+ cake.setAttribute('aria-label',mounted?(inner?'Показать оформление':'Посмотреть в разрезе'):'Настроить торт «'+items[order.id].name+'»');
+ $$('.switch button').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===Number(cut))));
+ if(src===lastPic)return;
+ let old=cake.lastElementChild;
+ if(old.getAttribute('src')===src){lastPic=src;return}
+ const img=new Image();img.draggable=false;img.alt=inner?flavours[order.flav][0]:items[order.id].name;img.src=src;lastPic=src;
+ const wasCut=cake.classList.contains('cut');
+ const swap=()=>{
+  if(lastPic!==src)return;
+  cake.replaceChildren(img);cake.classList.toggle('cut',inner);
+  if(!reduce.matches){
+    const shift=wasCut!==inner?'scale(.85) rotate(-5deg)':'translateX('+dir*10+'%) rotate('+dir*3+'deg)';
+    img.animate([{transform:shift,opacity:0},{transform:'none',opacity:1}],{duration:420,easing:'cubic-bezier(.15,.8,.2,1)'})
+  }
+ };
+ img.decode().then(swap).catch(()=>{if(img.complete&&img.naturalWidth)swap()})
+}
+function fill(){
+ $('.dots').innerHTML=items.map((it,i)=>'<button data-act="slide" data-id="'+i+'" aria-label="'+it.name+'"></button>').join('');
+ $('.weights').innerHTML=sizes.map((_,i)=>'<button data-act="weight" data-id="'+i+'">'+kg(i)+'</button>').join('');
+ $('.tastes').innerHTML=flavours.map(([t],i)=>'<button data-act="taste" data-id="'+i+'" aria-label="'+t+'" title="'+t+'"><img src="'+sliceImage(i)+'" alt=""></button>').join('');
+ $('.tasting').innerHTML=flavours.map(([t,s],i)=>'<button data-act="pick-taste" data-id="'+i+'"><img src="'+sliceImage(i)+'" alt=""><strong>'+t+'</strong><span>'+s+'</span><em></em></button>').join('')
+}
+function counter(){
+ const n=basket.reduce((s,x)=>s+x.qty,0);
+ $('#count').textContent=n;$('.bag').setAttribute('aria-label','Корзина, тортов '+n);
+ $('.favourites i').hidden=!favourites.size;
+ $('.like').setAttribute('aria-pressed',String(favourites.has(order.id)));
+ $('.like').setAttribute('aria-label',favourites.has(order.id)?'Убрать из избранного':'В избранное');
+}
+function update(dir){
+ let {id,flav,size,wish}=order,it=items[id];
+ $('#stage-name').textContent=$('#product').textContent=it.name;
+ $('#stage-price').textContent='от '+money(it.price)+' / кг';$('#details').textContent=it.info;
+ $('#flav-name').textContent=flavours[flav][0];$('#guests').textContent='На '+people[size]+' человек';
+ $('#wish').value=wish;$('.gift-note').textContent=wish.trim()||'Для тебя!';
+ $('#sum').textContent=money(price(order));$('#add span').textContent=editing===-1?'В корзину':'Сохранить';
+ $('.cancel').hidden=editing<0;
+ for(const [sel,val] of [['.dots',id],['.tastes',flav],['.weights',size],['.tasting',flav]]){
+  $$(sel+' button').forEach((b,i)=>{b.setAttribute('aria-pressed',String(val===i));if(sel==='.tasting')b.querySelector('em').textContent=i===val?'✓ В моём торте':'Выбрать начинку'})
+ }
+ displayPhoto(dir);counter();noteFit();persist();
+}
+function changeCake(id,reset,dir=1){cut=false;order.id=id;if(reset)order.flav=id;update(dir)}
+function toast(t){
+ const el=$('.toast');el.hidden=false;el.textContent=t;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,2300)
+}
+function jump(target='#atelier',focusControls=false){
+ dismiss();
+ const el=$(target);
+ const y=el.getBoundingClientRect().top+scrollY;
+ let dest=y;
+ if(target==='#atelier'&&focusControls&&innerWidth<=760)dest=$('.sheet').getBoundingClientRect().top+scrollY-92;
+ else if(target==='#atelier'&&innerWidth>760&&el.offsetHeight>innerHeight)dest=y+Math.min((el.offsetHeight-innerHeight)/2,parseFloat(getComputedStyle(el).paddingTop)-50);
+ window.scrollTo({top:Math.max(0,dest),behavior:reduce.matches?'instant':'smooth'})
+}
+function dismiss(){if(panel.open)panel.close();view=''}
+function show(title,html,mode,keep=false){
+ const pos=keep?content.scrollTop:0;
+ const tracked=keep?document.activeElement?.dataset:null;
+ view=mode;$('#modal-title').textContent=title;content.innerHTML=html;
+ if(!panel.open){savedFocus=document.activeElement;panel.showModal()}
+ content.scrollTop=pos;
+ const again=tracked&&tracked.act?content.querySelector('[data-act="'+tracked.act+'"][data-id="'+tracked.id+'"]'):null;
+ if(again)again.focus({preventScroll:true});else panel.querySelector('[data-act="close"]').focus({preventScroll:true})
+}
+function empty(title,body){return '<div class="empty"><img src="'+pics["assets/bow.webp"]+'" alt=""><h3>'+title+'</h3><p>'+body+'</p><button class="oval" data-act="collection">К коллекции '+svg('arrow','ar')+'</button></div>'}
+function collection(only=false,keep=false){
+ const ids=only?[...favourites]:items.map((_,i)=>i);
+ const html=ids.length?'<div class="tile-grid">'+ids.map(i=>{
+   const it=items[i],liked=favourites.has(i);
+   return '<div class="tile"><button data-act="choose" data-id="'+i+'" class="art" aria-label="Настроить '+it.name+'"><img src="'+cakeImage(i)+'" alt=""></button><button class="icon '+(liked?'liked':'')+'" data-act="fav" data-id="'+i+'" aria-pressed="'+liked+'" aria-label="'+(liked?'Убрать из избранного':'В избранное')+' '+it.name+'">'+svg('heart')+'</button><strong>'+it.name+'</strong><span>'+money(it.price)+' / кг</span><button class="pick" data-act="choose" data-id="'+i+'">Настроить</button><button class="quick link" data-act="quick" data-id="'+i+'">В корзину, 1 кг</button></div>'
+ }).join('')+'</div>':empty('Пока пусто','Нажмите на сердечко у понравившегося торта. Здесь останутся любимые оформления.');
+ show(only?'Избранное':'Коллекция',html,only?'favourites':'collection',keep)
+}
+function add(d,edit=false){
+ let cleanItem={id:d.id,size:d.size,flav:d.flav,wish:d.wish.trim()};
+ if(edit&&editing>=0&&basket[editing])basket[editing]={...cleanItem,qty:basket[editing].qty};
+ else {
+ const found=basket.find(it=>it.id===d.id&&it.size===d.size&&it.flav===d.flav&&it.wish===cleanItem.wish&&it.qty<99);
+ if(found)found.qty++;else basket.push({...cleanItem,qty:1});
+ }
+ if(edit){editing=-1;previous=null}
+ update();cart()
+}
+const subtotal=()=>basket.reduce((s,x)=>s+price(x)*x.qty,0),total=()=>subtotal()+(delivery?650:0);
+function cart(keep=false){
+ if(!basket.length)return show('Корзина',empty('Какой вам торт?','Выберите оформление из коллекции или соберите свой вариант.'),'cart');
+ let html=basket.map((x,i)=>'<div class="cartitem"><img src="'+cakeImage(x.id)+'" alt=""><div><strong>'+items[x.id].name+'</strong><p>'+flavours[x.flav][0]+' · '+kg(x.size)+'</p>'+(x.wish?'<p>«'+clean(x.wish)+'»</p>':'')+'<div class="line"><div class="qty"><button data-id="'+i+'" data-act="minus" aria-label="Уменьшить количество" '+(x.qty===1?'disabled':'')+'>−</button><span>'+x.qty+'</span><button data-id="'+i+'" data-act="plus" aria-label="Увеличить количество" '+(x.qty===99?'disabled':'')+'>+</button></div><b>'+money(price(x)*x.qty)+'</b></div><div class="itemtools"><button class="link" data-act="edit" data-id="'+i+'">Изменить</button><button data-id="'+i+'" data-act="remove">Убрать</button></div></div></div>').join('');
+ html+='<button class="link" data-act="collection">Ещё один торт</button><form id="receipt"><label class="field">Дата получения<input type="date" name="date" value="'+clean(date)+'" min="'+minDate()+'" required></label><div class="receive"><label><input type="radio" name="delivery" value="no" '+(!delivery?'checked':'')+'>Самовывоз <span>Бесплатно</span></label><label><input type="radio" name="delivery" value="yes" '+(delivery?'checked':'')+'>Курьер по Москве<span>650 ₽</span></label><input name="address" placeholder="Улица, дом, квартира" aria-label="Адрес доставки" maxlength="160" value="'+clean(address)+'" '+(delivery?'required':'hidden disabled')+'></div><button class="cta" type="submit">Собрать заявку<b id="total">'+money(total())+'</b></button><p class="small">Вы сможете проверить и скопировать заявку. Оплата и отправка кондитеру в демоверсии отключены.</p></form>';
+ show('Корзина',html,'cart',keep)
+}
+let message='';
+function summary(){
+ message=['Chérie • Заявка на торт',date.split('-').reverse().join('.')+' • '+(delivery?'Москва, '+address.trim():'Самовывоз'),''].concat(basket.map((x,i)=>(i+1)+'. '+items[x.id].name+' — '+kg(x.size)+', '+x.qty+' шт.\nНачинка «'+flavours[x.flav][0]+'»'+(x.wish?'\nОткрытка «'+x.wish+'»':'')+'\n'+money(price(x)*x.qty)+'\n'),['Доставка '+(delivery?money(650):'не нужна'),'Итого '+money(total())]).join('\n');
+ show('Ваша заявка','<div class="summary"><pre>'+clean(message)+'</pre><button class="cta" data-act="copy">Скопировать заявку</button><button class="link back" data-act="save">Скачать текст</button><button class="link back" data-act="cart">Вернуться в корзину</button><p class="small">Заявка осталась у вас. Дата не забронирована.</p></div>','summary')
+}
+function download(){
+ const url=URL.createObjectURL(new Blob(['\uFEFF',message],{type:'text/plain;charset=utf-8'}));let a=document.createElement('a');a.href=url;a.download='Chérie — заявка.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+}
+async function copy(b){
+ try{await navigator.clipboard.writeText(message);b.textContent='Скопировано'}catch{
+ const sel=getSelection(),range=document.createRange();range.selectNodeContents($('.summary pre'));sel.removeAllRanges();sel.addRange(range);
+ try{if(!document.execCommand('copy'))throw Error();b.textContent='Скопировано';sel.removeAllRanges()}catch{b.textContent='Текст выделен для копирования'}
+ }
+}
+function toggle(id){if(favourites.has(id))favourites.delete(id);else favourites.add(id);persist();counter()}
+function step(dir){changeCake((order.id+dir+items.length)%items.length,!mounted,dir)}
+function resetEdit(){if(editing>=0){editing=-1;order=previous||order;previous=null;update()}}
+const actions={
+ next:()=>step(1),prev:()=>step(-1),slide:i=>changeCake(i,true,i<order.id?-1:1),taste:i=>{order.flav=i;cut=true;update()},
+ 'pick-taste':i=>{order.flav=i;cut=true;update();jump()},
+ weight:i=>{order.size=i;update()},inner:()=>{cut=true;displayPhoto()},outer:()=>{cut=false;displayPhoto()},
+ cake:()=>{if(mounted){cut=!cut;displayPhoto()}else jump()},
+ note:()=>{show('Ваша открытка','<div class="package preview"><img src="'+pics["assets/box.webp"]+'" alt="Коробка с бантом"><div class="gift-note">'+clean(order.wish.trim()||'Для тебя!')+'</div></div>'+(order.wish.trim()?'<p class="wish-copy">'+clean(order.wish.trim())+'</p>':'')+'<p class="small">Подпишем открытку бесплатно. '+(order.wish.trim()?'Ваш текст останется в заявке.':'Впишите пожелание в конструкторе.')+'</p><button class="link back" data-act="return">К моему торту</button>','note');noteFit()},
+ return:()=>{dismiss();$('#wish').focus({preventScroll:true})},like:()=>{toggle(order.id);toast(favourites.has(order.id)?'В избранном':'Убрали из избранного')},
+ collection:()=>collection(),favourites:()=>collection(true),fav:i=>{toggle(i);collection(view==='favourites',true)},
+ choose:i=>{changeCake(i,editing<0);jump()},quick:i=>add({id:i,flav:i,wish:'',size:0}),
+ add:()=>add(order,true),cart:()=>cart(),close:dismiss,save:download,copy:(_,b)=>copy(b),
+ plus:i=>{basket[i].qty++;counter();persist();cart(true)},minus:i=>{basket[i].qty--;counter();persist();cart(true)},
+ remove:i=>{basket.splice(i,1);if(editing===i)resetEdit();else if(editing>i)editing--;counter();persist();cart(true)},
+ edit:i=>{if(editing<0)previous={...order};editing=i;order={...basket[i]};cut=false;update();jump('#atelier',true)},
+ cancel:()=>{resetEdit();cart()},
+ menu:()=>show('Chérie','<div class="menu"><button data-act="collection">Коллекция</button><a href="#atelier">Собрать торт</a><a href="#flavours">Начинки</a><a href="#delivery">Доставка</a><button data-act="favourites">Избранное</button><button data-act="cart">Корзина</button></div>','menu')
+};
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();jump(a.hash);return}
+ const b=e.target.closest('button[data-act]');if(!b)return;
+ e.preventDefault();actions[b.dataset.act]?.(Number(b.dataset.id),b)
+});
+panel.addEventListener('click',e=>{if(e.target===panel&&e.clientX<panel.getBoundingClientRect().left)dismiss()});
+panel.addEventListener('close',()=>{view='';if(savedFocus?.isConnected)savedFocus.focus({preventScroll:true})});
+document.addEventListener('input',e=>{
+ const el=e.target;
+ if(el.id==='wish'){order.wish=el.value;$('.gift-note').textContent=el.value.trim()||'Для тебя!';noteFit();persist()}
+ if(el.name==='address'){address=el.value;el.setCustomValidity('')}
+ if(el.name==='date'){date=el.value;persist()}
+ if(el.name==='delivery'){
+ delivery=el.value==='yes';const box=$('[name="address"]');box.hidden=box.disabled=!delivery;box.required=delivery;$('#total').textContent=money(total());persist()
+ }
+});
+panel.addEventListener('submit',e=>{e.preventDefault();if(e.target.id!=='receipt')return;const f=e.target.elements;date=f.date.value;address=f.address.value;if(delivery&&!address.trim()){f.address.setCustomValidity('Введите адрес доставки');f.address.reportValidity();return}persist();summary()});
+let start=null,block=false;
+for(const el of [hero,cake]){
+ el.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null;block=false},{passive:true});
+ el.addEventListener('touchend',e=>{if(!start)return;let dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;if(Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.5){step(dx<0?1:-1);block=true}start=null},{passive:true});
+ el.addEventListener('click',e=>{if(block&&e.detail){e.preventDefault();e.stopPropagation();block=false}},true)
+}
+document.addEventListener('keydown',e=>{if(panel.open||e.target.matches('input,textarea')||e.metaKey||e.altKey||e.ctrlKey)return;
+ if((e.key==='ArrowRight'||e.key==='ArrowLeft')&&builder.getBoundingClientRect().bottom>innerHeight/2){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}
+});
+window.addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(place)},{passive:true});
+window.addEventListener('resize',measure);
+fill();measure();update();
+new ResizeObserver(measure).observe(journey);document.fonts.ready.then(measure);
+window.addEventListener('load',()=>{measure();items.forEach((_,i)=>{const a=new Image();a.src=cakeImage(i)})});
+</script>
+<script type="text/plain" id="font-licenses">Copyright 2015 the Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+Copyright 2015 The Great Vibes Pro Project Authors (https://github.com/googlefonts/great-vibes)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Copyright (c) 2011, Denis Masharov <denis.masharov@gmail.com> & Marck Fogel,
+with Reserved Font Name "Marck Script".
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+Copyright 2021 The Onest Project Authors (https://github.com/googlefonts/onest)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+</script></body></html>
