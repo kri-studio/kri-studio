@@ -2,8 +2,8 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <url><loc>https://kri-studio.art/</loc><lastmod>2026-08-26</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://kri-studio.art/"/><xhtml:link rel="alternate" hreflang="en" href="https://kri-studio.art/en/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://kri-studio.art/"/></url>
 <url><loc>https://kri-studio.art/en/</loc><lastmod>2026-08-26</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://kri-studio.art/"/><xhtml:link rel="alternate" hreflang="en" href="https://kri-studio.art/en/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://kri-studio.art/"/></url>
-<url><loc>https://kri-studio.art/projects/</loc><lastmod>2026-12-22</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://kri-studio.art/projects/"/><xhtml:link rel="alternate" hreflang="en" href="https://kri-studio.art/en/projects/"/></url>
-<url><loc>https://kri-studio.art/en/projects/</loc><lastmod>2026-12-22</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://kri-studio.art/projects/"/><xhtml:link rel="alternate" hreflang="en" href="https://kri-studio.art/en/projects/"/></url>
+<url><loc>https://kri-studio.art/projects/</loc><lastmod>2026-12-23</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://kri-studio.art/projects/"/><xhtml:link rel="alternate" hreflang="en" href="https://kri-studio.art/en/projects/"/></url>
+<url><loc>https://kri-studio.art/en/projects/</loc><lastmod>2026-12-23</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://kri-studio.art/projects/"/><xhtml:link rel="alternate" hreflang="en" href="https://kri-studio.art/en/projects/"/></url>
 <url><loc>https://kri-studio.art/services/</loc><lastmod>2026-08-26</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://kri-studio.art/services/"/><xhtml:link rel="alternate" hreflang="en" href="https://kri-studio.art/en/services/"/></url>
 <url><loc>https://kri-studio.art/en/services/</loc><lastmod>2026-08-26</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://kri-studio.art/services/"/><xhtml:link rel="alternate" hreflang="en" href="https://kri-studio.art/en/services/"/></url>
 <url><loc>https://kri-studio.art/about/</loc><lastmod>2026-08-26</lastmod><xhtml:link rel="alternate" hreflang="ru" href="https://kri-studio.art/about/"/><xhtml:link rel="alternate" hreflang="en" href="https://kri-studio.art/en/about/"/></url>
@@ -90,4 +90,5 @@
 <url><loc>https://kri-studio.art/design-studio/</loc><lastmod>2026-07-22</lastmod></url>
 <url><loc>https://kri-studio.art/listo/</loc><lastmod>2026-07-22</lastmod></url>
 <url><loc>https://kri-studio.art/paws-love/</loc><lastmod>2026-07-22</lastmod></url>
+<url><loc>https://kri-studio.art/cherie-brand/</loc><lastmod>2026-12-23</lastmod></url>
 </urlset>
